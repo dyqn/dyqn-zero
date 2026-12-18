@@ -1,0 +1,25 @@
+{
+  "name": "多元青年 - 分享有趣的产品和设计",
+  "short_name": "多元青年",
+  "description": "多元青年的个人网站，这里记录着学习、分享、创造，是探索未来无限可能的起点。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f2f4f7",
+  "theme_color": "#f2f4f7",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

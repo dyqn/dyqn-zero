@@ -1,0 +1,509 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import { site, seoPages, projectLinks, type PageKey } from '../data/seo';
+
+interface Props {
+  page?: PageKey;
+}
+
+const { page = 'home' } = Astro.props;
+const meta = seoPages[page];
+const absolute = (path: string) => new URL(path, site.url).href;
+const canonical = absolute(meta.path);
+const zhUrl = `${canonical}?lang=zh`;
+const enUrl = `${canonical}?lang=en`;
+const imageZh = absolute(site.ogImage.zh);
+const imageEn = absolute(site.ogImage.en);
+const pageLabel = page === 'home' ? site.name.zh : meta.title.zh.split(' - ')[0];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${site.url}/#organization`,
+      name: site.name.zh,
+      alternateName: site.name.en,
+      url: site.url,
+      logo: {
+        '@type': 'ImageObject',
+        url: absolute(site.icons.icon512),
+        width: 512,
+        height: 512,
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      name: site.name.zh,
+      alternateName: site.name.en,
+      url: site.url,
+      description: site.description.zh,
+      inLanguage: 'zh-CN',
+      publisher: { '@id': `${site.url}/#organization` },
+    },
+    {
+      '@type': meta.schemaType,
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: meta.title.zh,
+      description: meta.description.zh,
+      inLanguage: 'zh-CN',
+      isPartOf: { '@id': `${site.url}/#website` },
+      about: { '@id': `${site.url}/#organization` },
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: imageZh,
+        width: site.ogImage.width,
+        height: site.ogImage.height,
+        name: site.ogImage.alt.zh,
+        caption: site.ogImage.alt.zh,
+      },
+      breadcrumb: { '@id': `${canonical}#breadcrumb` },
+      ...(page === 'project'
+        ? {
+            mainEntity: {
+              '@type': 'ItemList',
+              numberOfItems: projectLinks.length,
+              itemListElement: projectLinks.map((item, index) => ({
+                '@type': 'ListItem',
+                position: index + 1,
+                name: item.name,
+                url: item.url,
+              })),
+            },
+          }
+        : {}),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonical}#breadcrumb`,
+      itemListElement:
+        page === 'home'
+          ? [{ '@type': 'ListItem', position: 1, name: site.name.zh, item: canonical }]
+          : [
+              { '@type': 'ListItem', position: 1, name: '首页', item: `${site.url}/` },
+              { '@type': 'ListItem', position: 2, name: pageLabel, item: canonical },
+            ],
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="zh-CN" data-lang="zh" prefix="og: https://ogp.me/ns#">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content={site.themeColor} />
+    <meta name="color-scheme" content="light" />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+
+    <title data-zh={meta.title.zh} data-en={meta.title.en}>{meta.title.zh}</title>
+    <meta name="description" content={meta.description.zh} data-zh={meta.description.zh} data-en={meta.description.en} />
+    <meta name="keywords" content={site.keywords.zh} data-zh={site.keywords.zh} data-en={site.keywords.en} />
+    <meta name="author" content={site.name.zh} data-zh={site.name.zh} data-en={site.name.en} />
+
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={canonical} />
+
+    <link rel="icon" href={absolute(site.icons.favicon)} type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href={absolute(site.icons.appleTouchIcon)} />
+    <link rel="icon" type="image/png" sizes="192x192" href={absolute(site.icons.icon192)} />
+    <link rel="icon" type="image/png" sizes="512x512" href={absolute(site.icons.icon512)} />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content={site.name.zh} data-zh={site.name.zh} data-en={site.name.en} />
+    <meta name="format-detection" content="telephone=no" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name.zh} data-zh={site.name.zh} data-en={site.name.en} />
+    <meta property="og:title" content={meta.title.zh} data-zh={meta.title.zh} data-en={meta.title.en} />
+    <meta property="og:description" content={meta.description.zh} data-zh={meta.description.zh} data-en={meta.description.en} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="zh_CN" data-zh="zh_CN" data-en="en_US" />
+    <meta property="og:locale:alternate" content="en_US" data-zh="en_US" data-en="zh_CN" />
+    <meta property="og:image" content={imageZh} data-zh={imageZh} data-en={imageEn} />
+    <meta property="og:image:secure_url" content={imageZh} data-zh={imageZh} data-en={imageEn} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={String(site.ogImage.width)} />
+    <meta property="og:image:height" content={String(site.ogImage.height)} />
+    <meta property="og:image:alt" content={site.ogImage.alt.zh} data-zh={site.ogImage.alt.zh} data-en={site.ogImage.alt.en} />
+
+    <meta itemprop="name" content={meta.title.zh} data-zh={meta.title.zh} data-en={meta.title.en} />
+    <meta itemprop="description" content={meta.description.zh} data-zh={meta.description.zh} data-en={meta.description.en} />
+    <meta itemprop="image" content={imageZh} data-zh={imageZh} data-en={imageEn} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={meta.title.zh} data-zh={meta.title.zh} data-en={meta.title.en} />
+    <meta name="twitter:description" content={meta.description.zh} data-zh={meta.description.zh} data-en={meta.description.en} />
+    <meta name="twitter:image" content={imageZh} data-zh={imageZh} data-en={imageEn} />
+    <meta name="twitter:image:alt" content={site.ogImage.alt.zh} data-zh={site.ogImage.alt.zh} data-en={site.ogImage.alt.en} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <script is:inline>
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var lang = params.get('lang');
+          if (lang !== 'zh' && lang !== 'en') {
+            lang = localStorage.getItem('lang') === 'en' ? 'en' : 'zh';
+          }
+          if (lang !== 'en') return;
+          document.documentElement.lang = 'en';
+          document.documentElement.dataset.lang = 'en';
+          var title = document.querySelector('title[data-zh][data-en]');
+          if (title) title.textContent = title.getAttribute('data-en') || title.textContent;
+          document.querySelectorAll('meta[data-zh][data-en]').forEach(function (meta) {
+            meta.setAttribute('content', meta.getAttribute('data-en') || '');
+          });
+        } catch (error) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <Nav />
+    <slot />
+
+    <footer class="site-copyright" data-i18n="copyright">
+      © 版权所有 2026 | 由 DYQN 构建
+    </footer>
+
+    <script>
+      const root = document.documentElement;
+
+      /* ---------- language switch (default Chinese) ---------- */
+      type Lang = 'zh' | 'en';
+      const I18N: Record<string, Record<Lang, string>> = {
+        'nav.menu': { zh: '菜单', en: 'Menu' },
+        'nav.home': { zh: '首页', en: 'Home' },
+        'nav.work': { zh: '项目', en: 'Projects' },
+        'nav.tools': { zh: '工具', en: 'Tools' },
+        'nav.about': { zh: '关于', en: 'About' },
+        'nav.contact': { zh: '联系', en: 'Contact' },
+        'nav.theme': { zh: '切换主题', en: 'Toggle theme' },
+        'nav.cta': { zh: '浏览项目', en: 'Browse Projects' },
+        'back.home': { zh: '← 返回首页', en: '← Back to Home' },
+        'nav.switch': { zh: '切换到英文', en: '切换到中文' },
+        'hero.name': { zh: '多元青年', en: '多元青年' },
+        'hero.role': { zh: '产品设计师/视觉设计师', en: 'Product / Visual Designer' },
+        'hero.title': {
+          zh: '这里记录着学习、分享、创造，是探索未来无限可能的起点。',
+          en: 'A place for learning, sharing and creating — the starting point for exploring endless possibilities.',
+        },
+        'hero.status': { zh: '目前可接受新项目', en: 'Available for new projects' },
+        'card.experience': { zh: '经验', en: 'Experience' },
+        'stat.exp': { zh: '3 年', en: '3 yrs' },
+        'stat.expSub': { zh: '设计与开发', en: 'Design & development' },
+        'card.location': { zh: '所在地', en: 'Location' },
+        'stat.loc': { zh: '郑州', en: 'Zhengzhou' },
+        'stat.locSub': { zh: '中国河南 — GMT+8', en: 'Henan, China — GMT+8' },
+        'card.work': { zh: '项目', en: 'Projects' },
+        'work.title': { zh: '精选项目', en: 'Selected Projects' },
+        'work.sub': { zh: '一些有意思的项目', en: 'Some interesting projects' },
+        'work.pageTag': { zh: '项目', en: 'Projects' },
+        'work.pageTitle': { zh: '精选项目', en: 'Selected Projects' },
+        'work.pageLede': {
+          zh: '从概念到落地，精选的产品设计项目。',
+          en: 'A selection of product design projects, from concept to launch.',
+        },
+        'work.p1.title': { zh: '多元搜索', en: 'DySearch' },
+        'work.p1.tag': { zh: '搜索工具', en: 'Search Tool' },
+        'work.p1.desc': {
+          zh: '聚合多平台的多元搜索入口，快速找到你需要的内容。',
+          en: 'A multi-source search hub that helps you find what you need, fast.',
+        },
+        'work.p2.title': { zh: '多元编辑器', en: 'WeMark' },
+        'work.p2.tag': { zh: '编辑器', en: 'Editor' },
+        'work.p2.desc': {
+          zh: '轻量好用的在线 Markdown 编辑器，让写作与排版更简单。',
+          en: 'A lightweight online Markdown editor that makes writing and formatting effortless.',
+        },
+        'work.p3.title': { zh: '壁纸生成器', en: 'Wallpaper Generator' },
+        'work.p3.tag': { zh: '壁纸工具', en: 'Wallpaper Tool' },
+        'work.p3.desc': {
+          zh: '一键上传壁纸，快速生成适配手机、平板、电脑的样机效果图。',
+          en: 'Upload a wallpaper and instantly generate mockups for phone, tablet and desktop.',
+        },
+        'work.p4.title': { zh: '多元拼图', en: 'DyPuzzle' },
+        'work.p4.tag': { zh: '图片工具', en: 'Image Tool' },
+        'work.p4.desc': {
+          zh: '自由布局、长图拼接与画布标注三合一，纯本地处理、高清导出。',
+          en: 'Free-form collage, long-image stitching and annotation in one, fully local with HD export.',
+        },
+        'work.p5.title': { zh: '轻图Pixlite', en: 'Pixlite' },
+        'work.p5.tag': { zh: '图片工具', en: 'Image Tool' },
+        'work.p5.desc': {
+          zh: '批量压缩与格式转换，图片本地处理，让每一个像素更轻盈。',
+          en: 'Batch compression and format conversion, processed locally to make every pixel lighter.',
+        },
+        'work.p6.title': { zh: '刀模图生成器', en: 'Dieline Generator' },
+        'work.p6.tag': { zh: '设计工具', en: 'Design Tool' },
+        'work.p6.desc': {
+          zh: '输入尺寸即可生成纸盒刀模展开图，一键导出 SVG、DXF、PDF 与 AI。',
+          en: 'Enter dimensions to generate box die-line templates, exported as SVG, DXF, PDF and AI.',
+        },
+        'work.p7.title': { zh: '矢量国旗下载', en: 'World Flag Archive' },
+        'work.p7.tag': { zh: '素材资源', en: 'Resource' },
+        'work.p7.desc': {
+          zh: '按国家名称、ISO 代码检索世界国旗，直接预览并下载 SVG 文件。',
+          en: 'Search world flags by country name or ISO code, preview and download SVG files instantly.',
+        },
+        'work.p8.title': { zh: '多元工具箱', en: 'DyTools' },
+        'work.p8.tag': { zh: '效率工具', en: 'Utilities' },
+        'work.p8.desc': {
+          zh: '集合文本、图片、数据、媒体等在线工具的浏览器工具箱，本地处理，即开即用。',
+          en: 'A browser toolbox for text, image, data and media utilities, processed locally and ready to use.',
+        },
+        'work.p9.title': { zh: '今日热榜', en: 'DyHot' },
+        'work.p9.tag': { zh: '资讯聚合', en: 'Trending' },
+        'work.p9.desc': {
+          zh: '聚合各大平台实时热榜，一屏掌握全网热议话题。',
+          en: 'Real-time trending lists from major platforms, keeping the whole web in one screen.',
+        },
+        'work.p10.title': { zh: '多元音乐', en: 'DyMusic' },
+        'work.p10.tag': { zh: '音乐播放', en: 'Music' },
+        'work.p10.desc': {
+          zh: '沉浸式在线音乐播放器，边听歌边看歌词与封面。',
+          en: 'An immersive online music player with lyrics and cover art while you listen.',
+        },
+        'card.tools': { zh: '工具', en: 'tools' },
+        'tools.title': { zh: '技术栈', en: 'Tech Stack' },
+        'tools.sub': { zh: '日常设计开发工具', en: 'Everyday design and development tools' },
+        'tool.design': { zh: '设计', en: 'Design' },
+        'tool.web': { zh: '建站', en: 'Web' },
+        'tool.dev': { zh: '开发', en: 'Development' },
+        'card.elsewhere': { zh: '其他平台', en: 'Elsewhere' },
+        'card.about': { zh: '关于', en: 'About' },
+        'about.title': { zh: '关于', en: 'About' },
+        'about.sub': { zh: '设计、代码，以及介于两者之间的一切', en: 'Design, code, and everything in between' },
+        'about.pageTitle': { zh: '关于多元青年', en: 'About DYQN' },
+        'about.pageLede': {
+          zh: '你好，我是多元青年，一名专注于打造高影响力产品的视觉设计师。',
+          en: "Hi, I'm DYQN, a visual designer focused on building high-impact products.",
+        },
+        'about.bioTitle': { zh: '设计与代码之间', en: 'Between design and code' },
+        'about.bioP1': {
+          zh: '过去三年，我在设计与开发的交叉领域工作——从为大型企业搭建可扩展的设计系统，到帮初创公司把想法快速落地成精致的产品。',
+          en: 'For the past three years I have worked at the intersection of design and development—from building scalable design systems for large companies to turning startups ideas into polished products.',
+        },
+        'about.bioP2': {
+          zh: '我相信好的设计不止于好看，更在于它如何解决问题、如何被人使用。所以我习惯从目标出发，把策略、价值观和细节串成一条完整的线索。',
+          en: 'I believe good design is more than how it looks—it is about how it solves problems and how people use it. I start from the goal and weave strategy, values and details into one coherent thread.',
+        },
+        'about.focusTag': { zh: '专注领域', en: 'Focus' },
+        'about.focusValue': { zh: '产品与设计', en: 'Product & Design' },
+        'about.focusSub': { zh: '系统、界面与交互', en: 'Systems, interfaces & interaction' },
+        'card.contact': { zh: '联系', en: 'Contact' },
+        'contact.title': { zh: '随便聊聊', en: 'Let\'s chat' },
+        'contact.introTitle': { zh: '让我们<br />一起合作', en: "Let's work<br />together" },
+        'contact.lede': {
+          zh: '有项目想讨论，或者只是想打个招呼？选择最适合你的方式联系我。',
+          en: 'Have a project in mind or just want to say hello? Pick whichever channel works best for you.',
+        },
+        'contact.call': { zh: '发送邮件', en: 'Send Email' },
+        'channel.email': { zh: '邮箱', en: 'Email' },
+        'channel.whatsapp': { zh: 'WhatsApp', en: 'WhatsApp' },
+        'channel.telegram': { zh: 'Telegram', en: 'Telegram' },
+        'channel.discord': { zh: 'Discord', en: 'Discord' },
+        'channel.discordValue': { zh: '在 Discord 上聊聊', en: 'Chat on Discord' },
+        'copyright': { zh: '© 版权所有 2026 | 由 DYQN 构建', en: '© Copyright 2026 | Built with DYQN' },
+      };
+
+      /* ---------- typewriter reveal (逐字揭幕，每次页面加载播放一次) ---------- */
+      const animateTypewriter = (el: HTMLElement) => {
+        const raw = el.textContent ?? '';
+        if (!raw) return;
+
+        const isLatin = (ch: string) => /[A-Za-z0-9'’\-]/.test(ch);
+        type Seg = { text: string; mode: 'word' | 'char' | 'space' };
+        const segs: Seg[] = [];
+        let buf = '';
+        const flush = () => {
+          if (buf) { segs.push({ text: buf, mode: 'word' }); buf = ''; }
+        };
+        for (const ch of raw) {
+          if (/\s/.test(ch)) { flush(); segs.push({ text: ch, mode: 'space' }); }
+          else if (isLatin(ch)) buf += ch;
+          else { flush(); segs.push({ text: ch, mode: 'char' }); }
+        }
+        flush();
+
+        const frag = document.createDocumentFragment();
+        const letters: HTMLElement[] = [];
+        for (const seg of segs) {
+          if (seg.mode === 'space') { frag.appendChild(document.createTextNode(seg.text)); continue; }
+          const wordWrap = seg.mode === 'word' && seg.text.length > 1;
+          const host = wordWrap ? document.createElement('span') : frag;
+          if (wordWrap) (host as HTMLSpanElement).style.whiteSpace = 'nowrap';
+          for (const ch of seg.text) {
+            const s = document.createElement('span');
+            s.textContent = ch;
+            s.style.cssText =
+              'display:inline-block;opacity:0;filter:blur(6px);transform:translateY(8px);will-change:opacity,transform,filter';
+            host.appendChild(s);
+            letters.push(s);
+          }
+          if (wordWrap) frag.appendChild(host);
+        }
+        el.replaceChildren(frag);
+
+        const step = Math.min(60, 1400 / Math.max(letters.length, 1));
+        letters.forEach((s, i) => {
+          s.animate(
+            [
+              { opacity: 0, filter: 'blur(6px)', transform: 'translateY(8px)' },
+              { opacity: 1, filter: 'blur(0px)', transform: 'translateY(0)' },
+            ],
+            {
+              duration: 420,
+              delay: i * step,
+              easing: 'cubic-bezier(.22,.61,.36,1)',
+              fill: 'forwards',
+            }
+          );
+        });
+
+      };
+
+      const readLang = (): Lang => {
+        const queryLang = new URLSearchParams(window.location.search).get('lang');
+        if (queryLang === 'zh' || queryLang === 'en') return queryLang;
+        try {
+          return localStorage.getItem('lang') === 'en' ? 'en' : 'zh';
+        } catch (e) {
+          return 'zh';
+        }
+      };
+
+      const applyHeadI18n = (lang: Lang) => {
+        const attr = lang === 'zh' ? 'data-zh' : 'data-en';
+        document.querySelectorAll<HTMLTitleElement>('title[data-zh][data-en]').forEach((el) => {
+          el.textContent = el.getAttribute(attr) || el.textContent;
+        });
+        document.querySelectorAll<HTMLMetaElement>('meta[data-zh][data-en]').forEach((el) => {
+          el.setAttribute('content', el.getAttribute(attr) || '');
+        });
+      };
+
+      const applyLang = (lang: Lang) => {
+        root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        root.dataset.lang = lang;
+        applyHeadI18n(lang);
+
+        document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
+          const text = I18N[el.dataset.i18n || '']?.[lang];
+          if (text !== undefined) {
+            if (el.dataset.i18nHtml === 'true') el.innerHTML = text;
+            else el.textContent = text;
+          }
+        });
+
+        document.querySelectorAll<HTMLElement>('[data-lang-toggle]').forEach((el) => {
+          el.textContent = lang === 'zh' ? 'EN' : '中';
+          el.setAttribute('aria-label', I18N['nav.switch'][lang]);
+          el.setAttribute('title', I18N['nav.switch'][lang]);
+          el.setAttribute('hreflang', lang === 'zh' ? 'en' : 'zh');
+        });
+
+        // 语言文案写入后，对标记元素重新触发逐字打字机效果
+        document.querySelectorAll<HTMLElement>('[data-typewriter]').forEach(animateTypewriter);
+
+        try {
+          localStorage.setItem('lang', lang);
+        } catch (e) {}
+      };
+
+      const setLang = (lang: Lang) => {
+        applyLang(lang);
+        const url = new URL(window.location.href);
+        url.searchParams.set('lang', lang);
+        window.history.replaceState(null, '', url);
+      };
+
+      applyLang(readLang());
+      document.querySelectorAll<HTMLElement>('[data-lang-toggle]').forEach((el) => {
+        el.addEventListener('click', () => setLang(readLang() === 'zh' ? 'en' : 'zh'));
+      });
+
+      /* ---------- theme toggle ---------- */
+      const applyTheme = (theme: 'light' | 'dark') => {
+        root.dataset.theme = theme;
+        if (document.body) document.body.dataset.theme = theme;
+      };
+      const readTheme = (): 'light' | 'dark' =>
+        (document.body?.dataset.theme || root.dataset.theme) === 'dark' ? 'dark' : 'light';
+      const applyStoredTheme = () => {
+        try {
+          const saved = localStorage.getItem('theme');
+          if (saved === 'dark' || saved === 'light') applyTheme(saved);
+        } catch (e) {}
+      };
+      applyStoredTheme();
+      document.addEventListener('DOMContentLoaded', applyStoredTheme);
+      window.addEventListener('load', applyStoredTheme);
+
+      const syncThemeUi = () => {
+        const dark = readTheme() === 'dark';
+        document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(dark));
+          btn.setAttribute('aria-label', btn.dataset.themeToggleLabel || 'Toggle theme');
+          btn.dataset.state = dark ? 'dark' : 'light';
+        });
+      };
+      document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = readTheme() === 'dark' ? 'light' : 'dark';
+          applyTheme(next);
+          try {
+            localStorage.setItem('theme', next);
+          } catch (e) {}
+          syncThemeUi();
+        });
+      });
+      syncThemeUi();
+
+      /* ---------- header stuck state ---------- */
+      const header = document.querySelector<HTMLElement>('[data-header]');
+      const onScroll = () => {
+        if (!header) return;
+        header.classList.toggle('is-stuck', window.scrollY > 24);
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      /* ---------- menu open / close ---------- */
+      const menuToggle = document.querySelector<HTMLElement>('[data-menu-toggle]');
+      const menuPanel = document.querySelector<HTMLElement>('[data-menu-panel]');
+      const setMenu = (open: boolean) => {
+        if (!menuToggle || !menuPanel) return;
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuPanel.toggleAttribute('data-open', open);
+        root.classList.toggle('is-menu-locked', open);
+      };
+      menuToggle?.addEventListener('click', () => {
+        setMenu(menuToggle.getAttribute('aria-expanded') !== 'true');
+      });
+      menuPanel?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setMenu(false);
+      });
+    </script>
+    <style>
+      .site-copyright {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 8px 28px 26px;
+        text-align: center;
+        font-size: 11px;
+        letter-spacing: 0.01em;
+        color: var(--ink-faint);
+      }
+    </style>
+  </body>
+</html>

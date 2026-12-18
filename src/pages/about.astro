@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+
+const facts = [
+  { tagI18n: 'card.experience', tag: '经验', valueI18n: 'stat.exp', value: '3 年', subI18n: 'stat.expSub', sub: '设计与开发' },
+  { tagI18n: 'card.location', tag: '所在地', valueI18n: 'stat.loc', value: '郑州', subI18n: 'stat.locSub', sub: '中国河南 — GMT+8' },
+  { tagI18n: 'about.focusTag', tag: '专注领域', valueI18n: 'about.focusValue', value: '产品与设计', subI18n: 'about.focusSub', sub: '系统、界面与交互' },
+];
+
+const tools = ['Figma', 'Framer', 'Webflow', 'Photoshop', 'Illustrator', 'VS Code'];
+---
+
+<Base page="about">
+  <main class="page">
+    <a class="back-home" href="/" data-i18n="back.home">← 返回首页</a>
+    <section class="about">
+      <div class="about-grid">
+        <article class="bio">
+          <img class="avatar" src="/images/Hljx68cuEIk0Y4EsfFaQtmviqM.jpg" alt="多元青年头像" />
+          <div class="bio-body">
+            <h2 data-i18n="about.bioTitle">设计与代码之间</h2>
+            <p data-i18n="about.bioP1">
+              过去三年，我在设计与开发的交叉领域工作——从为大型企业搭建可扩展的设计系统，到帮初创公司把想法快速落地成精致的产品。
+            </p>
+            <p data-i18n="about.bioP2">
+              我相信好的设计不止于好看，更在于它如何解决问题、如何被人使用。所以我习惯从目标出发，把策略、价值观和细节串成一条完整的线索。
+            </p>
+          </div>
+        </article>
+
+        <div class="side">
+          <div class="facts">
+            {facts.map((f) => (
+              <div class="fact">
+                <span class="tag" data-i18n={f.tagI18n}>{f.tag}</span>
+                <strong data-i18n={f.valueI18n}>{f.value}</strong>
+                <span class="fact-sub" data-i18n={f.subI18n}>{f.sub}</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="toolbox">
+            <span class="tag" data-i18n="tools.title">技术栈</span>
+            <div class="tool-list">
+              {tools.map((t) => <span class="tool">{t}</span>)}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<script>
+  const bio = document.querySelector<HTMLElement>('.bio');
+  const facts = document.querySelector<HTMLElement>('.facts');
+  if (bio && facts) {
+    const sync = () => {
+      if (window.matchMedia('(max-width: 760px)').matches) {
+        facts.style.height = '';
+        return;
+      }
+      facts.style.height = `${bio.getBoundingClientRect().height}px`;
+    };
+    sync();
+    window.addEventListener('resize', sync);
+    if ('ResizeObserver' in window) new ResizeObserver(sync).observe(bio);
+  }
+</script>
+
+<style>
+  .page { max-width: 1320px; flex: 1; width: 100%; margin: 0 auto; padding: 140px 28px 40px; }
+
+  .back-home {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 1;
+    color: var(--ink-soft);
+    background: #fff;
+    border: 0;
+    border-radius: 999px;
+    height: 38px;
+    padding: 0 16px;
+    margin: 0 0 14px;
+    transition: color 0.18s ease;
+  }
+  .back-home:hover { color: var(--ink); }
+
+  .tag { align-self: flex-start; display: inline-block; font-size: 12px; color: var(--ink-soft); background: var(--bg); padding: 7px 12px; border-radius: 999px; }
+
+  .about-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; align-items: start; }
+  .bio, .fact, .toolbox { background: var(--bg-card); border-radius: var(--radius-lg); }
+  .bio { padding: 30px; }
+  .avatar { width: 64px; height: 64px; border-radius: 16px; object-fit: cover; object-position: top center; margin-bottom: 22px; }
+  .bio-body h2 { font-size: clamp(22px, 2.4vw, 30px); font-weight: 500; letter-spacing: -0.025em; margin-bottom: 16px; }
+  .bio-body p { font-size: 14px; color: var(--ink-soft); line-height: 1.7; max-width: 54ch; }
+  .bio-body p + p { margin-top: 14px; }
+
+  .side { display: flex; flex-direction: column; gap: 14px; }
+  .facts { display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 0; }
+  .fact { padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .fact strong { font-size: 30px; font-weight: 500; letter-spacing: -0.025em; }
+  .fact-sub { font-size: 13px; color: var(--ink-soft); line-height: 1.4; }
+
+  .toolbox { padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+  .tool-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tool { font-size: 13px; color: var(--ink); background: var(--bg); padding: 9px 14px; border-radius: 999px; }
+
+  @media (max-width: 760px) {
+    .about-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .page { padding: 110px 16px 32px; }
+    .facts { grid-template-columns: 1fr; }
+  }
+</style>

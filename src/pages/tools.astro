@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+
+const tools = [
+  { name: 'Figma', catI18n: 'tool.design', cat: '设计' },
+  { name: 'Photoshop', catI18n: 'tool.design', cat: '设计' },
+  { name: 'Illustrator', catI18n: 'tool.design', cat: '设计' },
+  { name: 'VS Code', catI18n: 'tool.dev', cat: '开发' },
+  { name: 'HTML', catI18n: 'tool.dev', cat: '开发' },
+  { name: 'CSS', catI18n: 'tool.dev', cat: '开发' },
+  { name: 'WordPress', catI18n: 'tool.web', cat: '建站' },
+];
+---
+
+<Base page="tools">
+  <main class="page">
+    <a class="back-home" href="/" data-i18n="back.home">← 返回首页</a>
+    <section class="tools-wrap">
+      <div class="tool-grid">
+        {tools.map((t) => (
+          <article class="tool-card">
+            <span class="tag" data-i18n={t.catI18n}>{t.cat}</span>
+            <h2>{t.name}</h2>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .page { max-width: 1320px; flex: 1; width: 100%; margin: 0 auto; padding: 140px 28px 40px; }
+
+  .back-home {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 1;
+    color: var(--ink-soft);
+    background: #fff;
+    border: 0;
+    border-radius: 999px;
+    height: 38px;
+    padding: 0 16px;
+    margin: 0 0 14px;
+    transition: color 0.18s ease;
+  }
+  .back-home:hover { color: var(--ink); }
+
+  .tag { align-self: flex-start; display: inline-block; font-size: 12px; color: var(--ink-soft); background: var(--bg); padding: 7px 12px; border-radius: 999px; }
+
+  .tool-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .tool-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    min-height: 180px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: box-shadow 0.22s ease;
+  }
+  .tool-card:hover { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06); }
+  .tool-card h2 { font-size: 28px; font-weight: 500; letter-spacing: -0.025em; margin: 18px 0 0; }
+
+  @media (max-width: 980px) {
+    .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 620px) {
+    .tool-grid { grid-template-columns: 1fr; }
+    .page { padding: 110px 16px 32px; }
+  }
+</style>

@@ -1,0 +1,35 @@
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+
+# Astro 生成的类型与缓存
+.astro/
+
+# 本地环境变量
+.env
+.env.*
+!.env.example
+
+# 系统与编辑器文件
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# 日志
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# WorkBuddy 工作区数据（非项目代码）
+.workbuddy/
+
+# 未被引用的参考图 / 临时图片
+public/images/_noku_ui_ref.png
+public/images/WsR8DT7tCQhFzTWJ7LbnUixTvyE.png
+public/images/l8qQa6t8fqT88F10jpz1JbOOYU.jpg

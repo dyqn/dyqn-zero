@@ -1,0 +1,74 @@
+:root {
+  --bg: #f2f4f7;
+  --bg-card: #ffffff;
+  --bg-muted: #ececea;
+  --ink: #161616;
+  --ink-soft: #6b6b6b;
+  --ink-faint: #9a9a9a;
+  --line: #e2e2df;
+  --line-strong: #d2d2ce;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 11px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.4;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* Dark theme (toggled by the header button) */
+[data-theme='dark'] {
+  --bg: #101114;
+  --bg-card: #18191d;
+  --bg-muted: #232429;
+  --ink: #f2f2f3;
+  --ink-soft: #a4a5aa;
+  --ink-faint: #75767c;
+  --line: #2a2b30;
+  --line-strong: #3a3b42;
+}
+
+html.is-menu-locked {
+  overflow: hidden;
+}

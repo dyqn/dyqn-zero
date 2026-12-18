@@ -1,0 +1,215 @@
+---
+import Base from '../layouts/Base.astro';
+
+const projects = [
+  {
+    num: '01',
+    image: '/images/ENPXm4FQW8CgimOG54sXmloUAcY.jpg',
+    title: '多元搜索',
+    titleI18n: 'work.p1.title',
+    tagI18n: 'work.p1.tag',
+    tag: '搜索工具',
+    descI18n: 'work.p1.desc',
+    desc: '聚合多平台的多元搜索入口，快速找到你需要的内容。',
+    href: 'https://s.dyqn.com',
+  },
+  {
+    num: '02',
+    image: '/images/CpW9tryipzF1hYXO0Cai7ma3M.jpg',
+    title: '多元编辑器',
+    titleI18n: 'work.p2.title',
+    tagI18n: 'work.p2.tag',
+    tag: '编辑器',
+    descI18n: 'work.p2.desc',
+    desc: '轻量好用的在线 Markdown 编辑器，让写作与排版更简单。',
+    href: 'https://md.dyqn.com',
+  },
+  {
+    num: '03',
+    image: '/images/project-wallpaper.png',
+    title: '壁纸生成器',
+    titleI18n: 'work.p3.title',
+    tagI18n: 'work.p3.tag',
+    tag: '壁纸工具',
+    descI18n: 'work.p3.desc',
+    desc: '一键上传壁纸，快速生成适配手机、平板、电脑的样机效果图。',
+    href: 'https://yj.dyqn.com',
+  },
+  {
+    num: '04',
+    image: '/images/project-pintu.png',
+    title: '多元拼图',
+    titleI18n: 'work.p4.title',
+    tagI18n: 'work.p4.tag',
+    tag: '图片工具',
+    descI18n: 'work.p4.desc',
+    desc: '自由布局、长图拼接与画布标注三合一，纯本地处理、高清导出。',
+    href: 'https://pintu.dyqn.com',
+  },
+  {
+    num: '05',
+    image: '/images/project-pixlite.png',
+    title: '轻图Pixlite',
+    titleI18n: 'work.p5.title',
+    tagI18n: 'work.p5.tag',
+    tag: '图片工具',
+    descI18n: 'work.p5.desc',
+    desc: '批量压缩与格式转换，图片本地处理，让每一个像素更轻盈。',
+    href: 'https://qt.dyqn.com',
+  },
+  {
+    num: '06',
+    image: '/images/project-diemo.png',
+    title: '刀模图生成器',
+    titleI18n: 'work.p6.title',
+    tagI18n: 'work.p6.tag',
+    tag: '设计工具',
+    descI18n: 'work.p6.desc',
+    desc: '输入尺寸即可生成纸盒刀模展开图，一键导出 SVG、DXF、PDF 与 AI。',
+    href: 'https://dm.dyqn.com',
+  },
+  {
+    num: '07',
+    image: '/images/project-flags.png',
+    title: '矢量国旗下载',
+    titleI18n: 'work.p7.title',
+    tagI18n: 'work.p7.tag',
+    tag: '素材资源',
+    descI18n: 'work.p7.desc',
+    desc: '按国家名称、ISO 代码检索世界国旗，直接预览并下载 SVG 文件。',
+    href: 'https://flags.dyqn.com',
+  },
+  {
+    num: '08',
+    image: '/images/project-tools.png',
+    title: '多元工具箱',
+    titleI18n: 'work.p8.title',
+    tagI18n: 'work.p8.tag',
+    tag: '效率工具',
+    descI18n: 'work.p8.desc',
+    desc: '集合文本、图片、数据、媒体等在线工具的浏览器工具箱，本地处理，即开即用。',
+    href: 'https://tools.dyqn.com',
+  },
+  {
+    num: '09',
+    image: '/images/project-hot.png',
+    title: '今日热榜',
+    titleI18n: 'work.p9.title',
+    tagI18n: 'work.p9.tag',
+    tag: '资讯聚合',
+    descI18n: 'work.p9.desc',
+    desc: '聚合各大平台实时热榜，一屏掌握全网热议话题。',
+    href: 'https://hot.dyqn.com',
+  },
+  {
+    num: '10',
+    image: '/images/project-music.png',
+    title: '多元音乐',
+    titleI18n: 'work.p10.title',
+    tagI18n: 'work.p10.tag',
+    tag: '音乐播放',
+    descI18n: 'work.p10.desc',
+    desc: '沉浸式在线音乐播放器，边听歌边看歌词与封面。',
+    href: 'https://music.dyqn.com',
+  },
+];
+---
+
+<Base page="project">
+  <main class="page">
+    <a class="back-home" href="/" data-i18n="back.home">← 返回首页</a>
+    <section class="works">
+      <div class="project-list">
+        {projects.map((p) => (
+          <a class="project" href={p.href} {...(p.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+            <div class="project-media">
+              <img src={p.image} alt={p.title} />
+            </div>
+            <div class="project-info">
+              <div class="project-copy">
+                <span class="tag" data-i18n={p.tagI18n}>{p.tag}</span>
+                <h2 data-i18n={p.titleI18n}>{p.title}</h2>
+                <p class="project-desc" data-i18n={p.descI18n}>{p.desc}</p>
+              </div>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .page { max-width: 1320px; flex: 1; width: 100%; margin: 0 auto; padding: 140px 28px 40px; }
+
+  .back-home {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 1;
+    color: var(--ink-soft);
+    background: #fff;
+    border: 0;
+    border-radius: 999px;
+    height: 38px;
+    padding: 0 16px;
+    margin: 0 0 14px;
+    transition: color 0.18s ease;
+  }
+  .back-home:hover { color: var(--ink); }
+
+  .tag { align-self: flex-start; display: inline-block; font-size: 12px; color: var(--ink-soft); background: var(--bg); padding: 7px 12px; border-radius: 999px; }
+
+  .project-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 232px;
+    gap: 14px;
+  }
+  .project {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    transition: box-shadow 0.22s ease;
+  }
+  /* bento: 1 张 2x2 大卡、3 张 2x1 宽卡、其余 1x1 小卡 */
+  .project:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .project:nth-child(4),
+  .project:nth-child(7),
+  .project:nth-child(10) { grid-column: span 2; }
+  .project:hover { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06); }
+  .project-media { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--bg-muted); }
+  .project-media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  /* 1x1 小卡不显示封面图，文字区占满卡片 */
+  .project:not(:nth-child(1)):not(:nth-child(4)):not(:nth-child(7)):not(:nth-child(10)) .project-media { display: none; }
+  .project-info { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 22px; flex: 1; }
+  .project-copy h2 { font-size: 24px; font-weight: 500; letter-spacing: -0.025em; margin: 14px 0 8px; }
+  .project:nth-child(1) .project-copy h2 { font-size: 24px; margin: 18px 0 10px; }
+  .project-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.5; max-width: 34ch; }
+  .project-arrow { font-size: 18px; color: var(--ink-soft); flex: none; }
+
+  @media (max-width: 980px) {
+    .project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 220px; }
+    .project:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .project:nth-child(4),
+    .project:nth-child(7),
+    .project:nth-child(10) { grid-column: span 2; }
+  }
+  @media (max-width: 620px) {
+    .project-list { grid-template-columns: 1fr; grid-auto-rows: auto; }
+    .project:nth-child(1),
+    .project:nth-child(4),
+    .project:nth-child(7),
+    .project:nth-child(10) { grid-column: span 1; grid-row: auto; }
+    .project-media { aspect-ratio: 16 / 10; flex: none; }
+    .project:nth-child(1) .project-copy h2 { font-size: 24px; }
+    .page { padding: 110px 16px 32px; }
+  }
+</style>

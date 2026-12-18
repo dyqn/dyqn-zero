@@ -1,0 +1,140 @@
+---
+import Base from '../layouts/Base.astro';
+
+const channels = [
+  {
+    label: '邮箱',
+    i18n: 'channel.email',
+    value: 'hello@dyqn.com',
+    href: 'mailto:hello@dyqn.com',
+  },
+  {
+    label: 'WhatsApp',
+    i18n: 'channel.whatsapp',
+    value: '',
+    href: '#',
+  },
+  {
+    label: 'Telegram',
+    i18n: 'channel.telegram',
+    value: '',
+    href: '#',
+  },
+  {
+    label: 'Discord',
+    i18n: 'channel.discord',
+    value: '在 Discord 上聊聊',
+    valueI18n: 'channel.discordValue',
+    href: 'https://discord.com',
+  },
+];
+---
+
+<Base page="contact">
+  <main class="page">
+    <a class="back-home" href="/" data-i18n="back.home">← 返回首页</a>
+    <section class="contact-grid">
+      <div class="intro">
+        <span class="tag" data-i18n="card.contact">联系</span>
+        <h1 data-i18n="contact.introTitle" data-i18n-html="true">让我们<br />一起合作</h1>
+        <p class="lede" data-i18n="contact.lede">
+          有项目想讨论，或者只是想打个招呼？选择最适合你的方式联系我。
+        </p>
+        <a class="call" href="mailto:hello@dyqn.com">
+          <span data-i18n="contact.call">发送邮件</span><span aria-hidden="true">↗</span>
+        </a>
+        <div class="decor" aria-hidden="true">
+          <img src="/images/eyxqGsU2jTjcJzCt7zIXdWay26E.png" alt="" />
+        </div>
+      </div>
+
+      <div class="channels">
+        {channels.map((c) => (
+          <a class="channel" href={c.href} target="_blank" rel="noopener">
+            <span class="channel-label" data-i18n={c.i18n}>{c.label}</span>
+            <span class="channel-value" data-i18n={c.valueI18n}>{c.value}</span>
+            <span class="channel-arrow" aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+  </main>
+</Base>
+
+<style>
+  .page { max-width: 1320px; flex: 1; width: 100%; margin: 0 auto; padding: 140px 28px 20px; }
+
+  .back-home {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 1;
+    color: var(--ink-soft);
+    background: #fff;
+    border: 0;
+    border-radius: 999px;
+    height: 38px;
+    padding: 0 16px;
+    margin: 0 0 14px;
+    transition: color 0.18s ease;
+  }
+  .back-home:hover { color: var(--ink); }
+
+  .contact-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 14px; align-items: start; }
+
+  .intro, .channels {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 30px;
+  }
+  .intro { position: relative; overflow: hidden; min-height: 460px; display: flex; flex-direction: column; }
+  .tag { align-self: flex-start; font-size: 12px; color: var(--ink-soft); background: var(--bg); padding: 7px 12px; border-radius: 999px; }
+  h1 { font-size: clamp(38px, 5vw, 62px); font-weight: 500; line-height: 1.02; letter-spacing: -0.04em; margin: 18px 0 14px; }
+  .lede { font-size: 14px; color: var(--ink-soft); max-width: 34ch; line-height: 1.55; }
+  .call {
+    align-self: flex-start;
+    margin-top: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 13px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    transition: transform 0.18s ease, background 0.18s ease;
+  }
+  .call:hover { transform: translateY(-2px); background: #000; }
+  .decor { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; overflow: hidden; }
+  .decor img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; opacity: 0.75; -webkit-mask-image: linear-gradient(to bottom, transparent, #000); mask-image: linear-gradient(to bottom, transparent, #000); }
+
+  .channels { display: flex; flex-direction: column; padding: 12px; gap: 6px; }
+  .channel {
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 18px;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    transition: background 0.18s ease, border-color 0.18s ease;
+  }
+  .channel:hover { background: var(--bg-muted); border-color: var(--line); }
+  .channel-label { font-size: 12px; color: var(--ink-faint); }
+  .channel-value { font-size: 14px; font-weight: 500; word-break: break-word; }
+  .channel-arrow { font-size: 15px; color: var(--ink-soft); }
+
+  @media (max-width: 760px) {
+    .contact-grid { grid-template-columns: 1fr; }
+    .intro { min-height: 380px; }
+  }
+  @media (max-width: 520px) {
+    .page { padding: 110px 16px 32px; }
+    .channel { grid-template-columns: 1fr auto; }
+    .channel-label { grid-column: 1 / -1; }
+  }
+</style>
