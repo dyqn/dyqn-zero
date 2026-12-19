@@ -493,6 +493,13 @@ const jsonLd = {
       document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') setMenu(false);
       });
+      // 点击菜单及切换按钮以外的任意位置关闭菜单
+      document.addEventListener('click', (event) => {
+        if (!menuPanel?.hasAttribute('data-open')) return;
+        const target = event.target as Node;
+        if (menuToggle?.contains(target) || menuPanel?.contains(target)) return;
+        setMenu(false);
+      });
     </script>
     <style>
       .site-copyright {

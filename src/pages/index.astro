@@ -70,7 +70,7 @@ const logoColumns = [logos.slice(0, 4), logos.slice(4, 7), logos.slice(7)];
             <span class="stat-sub" data-i18n="work.sub">一些有意思的项目</span>
           </div>
         </div>
-        <a class="work-thumb" href="/project/" aria-label="View selected projects">
+        <div class="work-thumb">
           <div class="logo-wall" aria-hidden="true">
             {logoColumns.map((column) => (
               <div class="logo-column">
@@ -88,7 +88,8 @@ const logoColumns = [logos.slice(0, 4), logos.slice(4, 7), logos.slice(7)];
               </div>
             ))}
           </div>
-        </a>
+        </div>
+        <a class="work-overlay" href="/project/" aria-label="View selected projects"></a>
       </article>
 
       <!-- contact -->
@@ -244,7 +245,7 @@ const logoColumns = [logos.slice(0, 4), logos.slice(4, 7), logos.slice(7)];
     gap: 4px;
   }
   .stat-big {
-    font-size: 25px;
+    font-size: 22px;
     font-weight: 500;
     letter-spacing: -0.02em;
   }
@@ -285,6 +286,11 @@ const logoColumns = [logos.slice(0, 4), logos.slice(4, 7), logos.slice(7)];
     margin-block: -18px;
     border-radius: 0;
     overflow: hidden;
+  }
+  .work-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
   }
   .logo-wall {
     display: grid;
@@ -334,7 +340,7 @@ const logoColumns = [logos.slice(0, 4), logos.slice(4, 7), logos.slice(7)];
     gap: 4px;
   }
   .small strong {
-    font-size: 17px;
+    font-size: 22px;
     font-weight: 500;
     letter-spacing: -0.015em;
   }
@@ -343,13 +349,13 @@ const logoColumns = [logos.slice(0, 4), logos.slice(4, 7), logos.slice(7)];
   .socials {
     margin: auto;
     display: grid;
-    grid-template-columns: repeat(2, 46px);
+    grid-template-columns: repeat(2, 56px);
     gap: 8px;
   }
   .socials a {
     aspect-ratio: 1;
     background: var(--bg);
-    border-radius: 11px;
+    border-radius: 14px;
     display: grid;
     place-items: center;
     color: var(--ink);
@@ -360,7 +366,8 @@ const logoColumns = [logos.slice(0, 4), logos.slice(4, 7), logos.slice(7)];
     color: #fff;
     transform: translateY(-2px);
   }
-  .socials svg { width: 18px; height: 18px; }
+  .socials svg { width: 24px; height: 24px; }
+  .socials a[aria-label="Xiaohongshu"] svg { width: 30px; height: 30px; }
 
   /* contact — fluid aurora gradient (recreating the source site's WebGL shader) */
   .contact {
@@ -395,7 +402,7 @@ const logoColumns = [logos.slice(0, 4), logos.slice(4, 7), logos.slice(7)];
     color: #fff;
   }
   .contact-title {
-    font-size: 23px;
+    font-size: 22px;
     font-weight: 500;
     line-height: 1.12;
     letter-spacing: -0.02em;

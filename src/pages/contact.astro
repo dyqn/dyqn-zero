@@ -93,7 +93,7 @@ const channels = [
   }
   .intro { position: relative; overflow: hidden; min-height: 460px; display: flex; flex-direction: column; }
   .tag { align-self: flex-start; font-size: 12px; color: var(--ink-soft); background: var(--bg); padding: 7px 12px; border-radius: 999px; }
-  h1 { font-size: clamp(38px, 5vw, 62px); font-weight: 500; line-height: 1.02; letter-spacing: -0.04em; margin: 18px 0 14px; }
+  h1 { font-size: 48px; font-weight: 500; line-height: 1.15; letter-spacing: -0.04em; margin: 18px 0 14px; }
   .lede { font-size: 14px; color: var(--ink-soft); max-width: 34ch; line-height: 1.55; }
   .call {
     align-self: flex-start;
@@ -134,6 +134,7 @@ const channels = [
   }
   @media (max-width: 520px) {
     .page { padding: 110px 16px 32px; }
+    h1 { font-size: 36px; }
     .channel { grid-template-columns: 1fr auto; }
     .channel-label { grid-column: 1 / -1; }
   }
