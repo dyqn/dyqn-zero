@@ -4,18 +4,18 @@ import Base from '../layouts/Base.astro';
 const projects = [
   {
     num: '01',
-    image: '/images/ENPXm4FQW8CgimOG54sXmloUAcY.jpg',
+    logo: '/logos/search.svg',
     title: '多元搜索',
     titleI18n: 'work.p1.title',
     tagI18n: 'work.p1.tag',
     tag: '搜索工具',
     descI18n: 'work.p1.desc',
-    desc: '聚合多平台的多元搜索入口，快速找到你需要的内容。',
+    desc: '一次提问多个AI与网站',
     href: 'https://s.dyqn.com',
   },
   {
     num: '02',
-    image: '/images/CpW9tryipzF1hYXO0Cai7ma3M.jpg',
+    logo: '/logos/editor.svg',
     title: '多元编辑器',
     titleI18n: 'work.p2.title',
     tagI18n: 'work.p2.tag',
@@ -26,7 +26,7 @@ const projects = [
   },
   {
     num: '03',
-    image: '/images/project-wallpaper.png',
+    logo: '/logos/wallpaper.svg',
     title: '壁纸生成器',
     titleI18n: 'work.p3.title',
     tagI18n: 'work.p3.tag',
@@ -37,18 +37,18 @@ const projects = [
   },
   {
     num: '04',
-    image: '/images/project-pintu.png',
+    logo: '/logos/puzzle.svg',
     title: '多元拼图',
     titleI18n: 'work.p4.title',
     tagI18n: 'work.p4.tag',
     tag: '图片工具',
     descI18n: 'work.p4.desc',
-    desc: '自由布局、长图拼接与画布标注三合一，纯本地处理、高清导出。',
+    desc: '免费在线拼图与长图拼接，浏览器本地处理，无需登录、无水印。',
     href: 'https://pintu.dyqn.com',
   },
   {
     num: '06',
-    image: '/images/project-diemo.png',
+    logo: '/logos/dieline.svg',
     title: '刀模图生成器',
     titleI18n: 'work.p6.title',
     tagI18n: 'work.p6.tag',
@@ -59,18 +59,18 @@ const projects = [
   },
   {
     num: '05',
-    image: '/images/project-pixlite.png',
+    logo: '/logos/pixlite.svg',
     title: '轻图Pixlite',
     titleI18n: 'work.p5.title',
     tagI18n: 'work.p5.tag',
     tag: '图片工具',
     descI18n: 'work.p5.desc',
-    desc: '批量压缩与格式转换，图片本地处理，让每一个像素更轻盈。',
+    desc: '批量图片压缩与格式转换，浏览器本地处理，安全又高效。',
     href: 'https://qt.dyqn.com',
   },
   {
     num: '07',
-    image: '/images/project-flags.png',
+    logo: '/logos/flags.svg',
     title: '矢量国旗下载',
     titleI18n: 'work.p7.title',
     tagI18n: 'work.p7.tag',
@@ -81,7 +81,7 @@ const projects = [
   },
   {
     num: '08',
-    image: '/images/project-tools.png',
+    logo: '/logos/tools.svg',
     title: '多元工具箱',
     titleI18n: 'work.p8.title',
     tagI18n: 'work.p8.tag',
@@ -92,7 +92,7 @@ const projects = [
   },
   {
     num: '09',
-    image: '/images/project-hot.png',
+    logo: '/logos/hot.svg',
     title: '今日热榜',
     titleI18n: 'work.p9.title',
     tagI18n: 'work.p9.tag',
@@ -103,13 +103,13 @@ const projects = [
   },
   {
     num: '10',
-    image: '/images/project-music.png',
+    logo: '/logos/music.svg',
     title: '多元音乐',
     titleI18n: 'work.p10.title',
     tagI18n: 'work.p10.tag',
     tag: '音乐播放',
     descI18n: 'work.p10.desc',
-    desc: '沉浸式在线音乐播放器，边听歌边看歌词与封面。',
+    desc: '听我想听',
     href: 'https://music.dyqn.com',
   },
 ];
@@ -122,12 +122,9 @@ const projects = [
       <div class="project-list">
         {projects.map((p) => (
           <a class="project" href={p.href} {...(p.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-            <div class="project-media">
-              <img src={p.image} alt={p.title} />
-            </div>
             <div class="project-info">
+              <img class="project-logo" src={p.logo} alt="" aria-hidden="true" />
               <div class="project-copy">
-                <span class="tag" data-i18n={p.tagI18n}>{p.tag}</span>
                 <h2 data-i18n={p.titleI18n}>{p.title}</h2>
                 <p class="project-desc" data-i18n={p.descI18n}>{p.desc}</p>
               </div>
@@ -162,12 +159,10 @@ const projects = [
   }
   .back-home:hover { color: var(--ink); }
 
-  .tag { align-self: flex-start; display: inline-block; font-size: 12px; color: var(--ink-soft); background: var(--bg); padding: 7px 12px; border-radius: 999px; }
-
   .project-list {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-auto-rows: 232px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 250px;
     gap: 14px;
   }
   .project {
@@ -179,52 +174,22 @@ const projects = [
     min-height: 0;
     transition: box-shadow 0.22s ease;
   }
-  /* bento: 2 张 2x2 大卡、2 张 2x1 宽卡、其余 1x1 小卡 */
-  .project:nth-child(1),
-  .project:nth-child(6) { grid-column: span 2; grid-row: span 2; }
-  .project:nth-child(4),
-  .project:nth-child(5),
-  .project:nth-child(10) { grid-column: span 2; }
   .project:hover { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06); }
-  .project-media { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--bg-muted); }
-  .project-media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-  /* 1x1 小卡不显示封面图，文字区占满卡片 */
-  .project:not(:nth-child(1)):not(:nth-child(6)):not(:nth-child(4)):not(:nth-child(5)):not(:nth-child(10)) .project-media { display: none; }
-  .project-info { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 22px; flex: 1; }
-  .project-copy h2 { font-size: 24px; font-weight: 500; letter-spacing: -0.025em; margin: 14px 0 8px; }
-  .project:nth-child(1) .project-copy h2,
-  .project:nth-child(6) .project-copy h2 { font-size: 24px; margin: 18px 0 10px; }
-  /* 2x2 大卡：图片吃满剩余高度，文字区按内容自适应，消除中间空白 */
-  .project:nth-child(1) .project-media,
-  .project:nth-child(6) .project-media { flex: 1 1 auto; }
-  .project:nth-child(1) .project-info,
-  .project:nth-child(6) .project-info { flex: 0 0 auto; }
-  .project-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.5; max-width: 34ch; }
-  .project-arrow { font-size: 18px; color: var(--ink-soft); flex: none; }
+  .project-info { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 28px; flex: 1; }
+  .project-logo { width: 44px; height: 44px; }
+  .project-copy { margin-top: auto; }
+  .project-copy h2 { font-size: 22px; font-weight: 500; letter-spacing: -0.025em; margin: 0 0 10px; }
+  .project-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.5; min-height: 3em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .project-arrow { position: absolute; top: 28px; right: 28px; font-size: 18px; color: var(--ink-soft); opacity: 0; transition: opacity 0.2s ease; }
+  .project:hover .project-arrow { opacity: 1; }
 
   @media (max-width: 980px) {
-    .project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 220px; }
-    .project:nth-child(1),
-    .project:nth-child(6) { grid-column: span 2; grid-row: span 2; }
-    .project:nth-child(4),
-    .project:nth-child(5),
-    .project:nth-child(10) { grid-column: span 2; }
+    .project-list { grid-auto-rows: 230px; }
   }
   @media (max-width: 620px) {
     .project-list { grid-template-columns: 1fr; grid-auto-rows: auto; }
-    .project:nth-child(1),
-    .project:nth-child(6),
-    .project:nth-child(4),
-    .project:nth-child(5),
-    .project:nth-child(10) { grid-column: span 1; grid-row: auto; }
-    .project-media { aspect-ratio: 16 / 10; flex: none; }
+    .project { min-height: 230px; }
     .project-copy h2 { font-size: 20px; }
-    .project:nth-child(1) .project-media,
-    .project:nth-child(6) .project-media { flex: none; }
-    .project:nth-child(1) .project-info,
-    .project:nth-child(6) .project-info { flex: 1; }
-    .project:nth-child(1) .project-copy h2,
-    .project:nth-child(6) .project-copy h2 { font-size: 20px; }
     .page { padding: 110px 16px 32px; }
   }
 </style>

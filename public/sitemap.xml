@@ -19,6 +19,69 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dyqn.com/project/" />
   </url>
   <url>
+    <loc>https://dyqn.com/blog/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dyqn.com/blog/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyqn.com/blog/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dyqn.com/blog/" />
+  </url>
+  <url>
+    <loc>https://dyqn.com/blog/between-design-and-code/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dyqn.com/blog/between-design-and-code/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyqn.com/blog/between-design-and-code/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dyqn.com/blog/between-design-and-code/" />
+  </url>
+  <url>
+    <loc>https://dyqn.com/blog/astro-esa-edge/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dyqn.com/blog/astro-esa-edge/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyqn.com/blog/astro-esa-edge/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dyqn.com/blog/astro-esa-edge/" />
+  </url>
+  <url>
+    <loc>https://dyqn.com/blog/little-tools-i-built/</loc>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dyqn.com/blog/little-tools-i-built/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyqn.com/blog/little-tools-i-built/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dyqn.com/blog/little-tools-i-built/" />
+  </url>
+  <url>
+    <loc>https://dyqn.com/blog/thoughts-on-color/</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dyqn.com/blog/thoughts-on-color/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyqn.com/blog/thoughts-on-color/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dyqn.com/blog/thoughts-on-color/" />
+  </url>
+  <url>
+    <loc>https://dyqn.com/blog/bypassing-reduced-motion/</loc>
+    <lastmod>2026-09-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dyqn.com/blog/bypassing-reduced-motion/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyqn.com/blog/bypassing-reduced-motion/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dyqn.com/blog/bypassing-reduced-motion/" />
+  </url>
+  <url>
+    <loc>https://dyqn.com/blog/why-local-processing-matters/</loc>
+    <lastmod>2026-09-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dyqn.com/blog/why-local-processing-matters/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyqn.com/blog/why-local-processing-matters/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dyqn.com/blog/why-local-processing-matters/" />
+  </url>
+  <url>
     <loc>https://dyqn.com/tools/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>

@@ -39,7 +39,7 @@ export const site = {
   themeColor: '#f2f4f7',
 } as const;
 
-export type PageKey = 'home' | 'project' | 'about' | 'contact' | 'tools';
+export type PageKey = 'home' | 'project' | 'blog' | 'about' | 'contact' | 'tools';
 
 export interface SeoPage {
   path: string;
@@ -68,6 +68,18 @@ export const seoPages: Record<PageKey, SeoPage> = {
     description: {
       zh: '精选项目：多元搜索、多元编辑器、壁纸生成器、多元拼图、轻图 Pixlite、刀模图生成器、矢量国旗下载、多元工具箱、今日热榜与多元音乐。',
       en: 'Selected projects: search, Markdown editor, wallpaper mockups, collage, image compression, die-line generator, SVG flags, utility toolbox, trending lists and music player.',
+    },
+  },
+  blog: {
+    path: '/blog/',
+    schemaType: 'CollectionPage',
+    title: {
+      zh: '博客 - 多元青年',
+      en: 'Blog - DYQN',
+    },
+    description: {
+      zh: '多元青年的博客：关于设计、代码以及介于两者之间的一切，记录学习、思考与创造的过程。',
+      en: 'DYQN’s blog: notes on design, code, and everything in between — documenting learning, thinking and making.',
     },
   },
   about: {

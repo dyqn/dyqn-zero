@@ -1,14 +1,16 @@
 ---
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
-import { site, seoPages, projectLinks, type PageKey } from '../data/seo';
+import { site, seoPages, projectLinks, type PageKey, type SeoPage } from '../data/seo';
 
 interface Props {
   page?: PageKey;
+  /** 详情页可覆盖 SEO 元数据（canonical / 标题 / 描述 / schema 类型） */
+  seo?: Partial<SeoPage>;
 }
 
-const { page = 'home' } = Astro.props;
-const meta = seoPages[page];
+const { page = 'home', seo } = Astro.props;
+const meta: SeoPage = { ...seoPages[page], ...(seo ?? {}) };
 const absolute = (path: string) => new URL(path, site.url).href;
 const canonical = absolute(meta.path);
 const zhUrl = `${canonical}?lang=zh`;
@@ -192,6 +194,7 @@ const jsonLd = {
         'nav.menu': { zh: '菜单', en: 'Menu' },
         'nav.home': { zh: '首页', en: 'Home' },
         'nav.work': { zh: '项目', en: 'Projects' },
+        'nav.blog': { zh: '博客', en: 'Blog' },
         'nav.tools': { zh: '工具', en: 'Tools' },
         'nav.about': { zh: '关于', en: 'About' },
         'nav.contact': { zh: '联系', en: 'Contact' },
@@ -206,8 +209,8 @@ const jsonLd = {
           en: 'A place for learning, sharing and creating — the starting point for exploring endless possibilities.',
         },
         'hero.status': { zh: '目前可接受新项目', en: 'Available for new projects' },
-        'card.experience': { zh: '经验', en: 'Experience' },
-        'stat.exp': { zh: '3 年', en: '3 yrs' },
+        'card.experience': { zh: '博客', en: 'Blog' },
+        'stat.exp': { zh: '观点', en: 'Opinions' },
         'stat.expSub': { zh: '设计与开发', en: 'Design & development' },
         'card.location': { zh: '所在地', en: 'Location' },
         'stat.loc': { zh: '郑州', en: 'Zhengzhou' },
@@ -224,8 +227,8 @@ const jsonLd = {
         'work.p1.title': { zh: '多元搜索', en: 'DySearch' },
         'work.p1.tag': { zh: '搜索工具', en: 'Search Tool' },
         'work.p1.desc': {
-          zh: '聚合多平台的多元搜索入口，快速找到你需要的内容。',
-          en: 'A multi-source search hub that helps you find what you need, fast.',
+          zh: '一次提问多个AI与网站',
+          en: 'Ask multiple AIs and websites in one question.',
         },
         'work.p2.title': { zh: '多元编辑器', en: 'WeMark' },
         'work.p2.tag': { zh: '编辑器', en: 'Editor' },
@@ -242,14 +245,14 @@ const jsonLd = {
         'work.p4.title': { zh: '多元拼图', en: 'DyPuzzle' },
         'work.p4.tag': { zh: '图片工具', en: 'Image Tool' },
         'work.p4.desc': {
-          zh: '自由布局、长图拼接与画布标注三合一，纯本地处理、高清导出。',
-          en: 'Free-form collage, long-image stitching and annotation in one, fully local with HD export.',
+          zh: '免费在线拼图与长图拼接，浏览器本地处理，无需登录、无水印。',
+          en: 'Free online collage and long-image stitching, processed locally in your browser — no login, no watermark.',
         },
         'work.p5.title': { zh: '轻图Pixlite', en: 'Pixlite' },
         'work.p5.tag': { zh: '图片工具', en: 'Image Tool' },
         'work.p5.desc': {
-          zh: '批量压缩与格式转换，图片本地处理，让每一个像素更轻盈。',
-          en: 'Batch compression and format conversion, processed locally to make every pixel lighter.',
+          zh: '批量图片压缩与格式转换，浏览器本地处理，安全又高效。',
+          en: 'Batch image compression and format conversion, processed locally in your browser for safety and efficiency.',
         },
         'work.p6.title': { zh: '刀模图生成器', en: 'Dieline Generator' },
         'work.p6.tag': { zh: '设计工具', en: 'Design Tool' },
@@ -278,8 +281,8 @@ const jsonLd = {
         'work.p10.title': { zh: '多元音乐', en: 'DyMusic' },
         'work.p10.tag': { zh: '音乐播放', en: 'Music' },
         'work.p10.desc': {
-          zh: '沉浸式在线音乐播放器，边听歌边看歌词与封面。',
-          en: 'An immersive online music player with lyrics and cover art while you listen.',
+          zh: '听我想听',
+          en: 'Listen to what I love.',
         },
         'card.tools': { zh: '工具', en: 'tools' },
         'tools.title': { zh: '技术栈', en: 'Tech Stack' },
@@ -321,6 +324,44 @@ const jsonLd = {
         'channel.telegram': { zh: 'Telegram', en: 'Telegram' },
         'channel.discord': { zh: 'Discord', en: 'Discord' },
         'channel.discordValue': { zh: '在 Discord 上聊聊', en: 'Chat on Discord' },
+        'blog.title': { zh: '博客', en: 'Blog' },
+        'blog.sub': { zh: '关于设计、代码，以及介于两者之间的一切', en: 'About design, code, and everything in between' },
+        'blog.back': { zh: '← 返回博客', en: '← Back to Blog' },
+        'blog.prev': { zh: '← 上一篇', en: '← Previous' },
+        'blog.next': { zh: '下一篇 →', en: 'Next →' },
+        'blog.c1': { zh: '设计', en: 'Design' },
+        'blog.c2': { zh: '开发', en: 'Development' },
+        'blog.c3': { zh: '工具', en: 'Tools' },
+        'blog.p1.title': { zh: '设计与代码之间', en: 'Between Design and Code' },
+        'blog.p1.desc': { zh: '关于如何在设计与开发的交叉点上，找到属于自己的工作方式。', en: 'Finding my own way of working at the intersection of design and code.' },
+        'blog.p2.title': { zh: '把网站搬到边缘：Astro 与 ESA 实践', en: 'Moving to the Edge: Astro and ESA in Practice' },
+        'blog.p2.desc': { zh: '从静态构建到边缘部署，记录一次完整的迁移过程与踩坑心得。', en: 'From static builds to edge deployment — notes from a full migration.' },
+        'blog.p3.title': { zh: '我做过的那些小工具', en: 'The Little Tools I Built' },
+        'blog.p3.desc': { zh: '搜索、拼图、壁纸、刀模图——把日常里的小需求做成一个个趁手的工具。', en: 'Search, collage, wallpaper, die-line — turning everyday needs into handy tools.' },
+        'blog.p4.title': { zh: '关于配色的一些取舍', en: 'A Few Thoughts on Color' },
+        'blog.p4.desc': { zh: '黑白灰之外，如何用一点点主题色让界面保持克制又不失个性。', en: 'How a touch of accent color keeps an interface restrained yet distinctive.' },
+        'blog.p5.title': { zh: '让动画绕过系统的「减少动态效果」', en: 'Bypassing Reduced Motion' },
+        'blog.p5.desc': { zh: '一次关于 Web Animations API 与 Windows 动效设置的排查笔记。', en: 'A debugging note on the Web Animations API and Windows motion settings.' },
+        'blog.p6.title': { zh: '浏览器本地处理的意义', en: 'Why Local Processing Matters' },
+        'blog.p6.desc': { zh: '为什么我越来越倾向于把数据处理放在浏览器里，而不是上传到服务器。', en: 'Why I increasingly prefer processing data in the browser over uploading it.' },
+        'blog.p1.b1': { zh: '设计与开发常常被当成两件事，但在日常工作中，它们其实是同一个问题的两面。设计决定「做成什么样」，开发决定「怎么做到」，而真正有意思的部分，往往发生在两者交界的地带。', en: 'Design and development are often treated as two separate things, but in daily work they are two sides of the same question. Design decides what to build, development decides how to build it — and the most interesting part usually happens at the boundary between them.' },
+        'blog.p1.b2': { zh: '我习惯先从目标出发，想清楚要解决的问题，再决定用什么方式去表达。这样做出来的东西，既不会为了好看而牺牲可用性，也不会因为追求效率而失去温度。', en: 'I tend to start from the goal: first understand the problem, then decide how to express the solution. What comes out of this process is neither sacrificed usability for looks, nor losing warmth in the pursuit of efficiency.' },
+        'blog.p1.b3': { zh: '这不是一个固定的公式，而是一种不断切换视角的习惯。在这篇文章里，我想聊聊这种工作方式是如何形成的，以及它在实际项目里意味着什么。', en: 'This is not a fixed formula, but a habit of constantly switching perspectives. In this post I want to talk about how this way of working took shape and what it means in real projects.' },
+        'blog.p2.b1': { zh: '把网站从传统主机搬到边缘网络，最直接的收益是速度。静态资源被缓存到离用户最近的节点，首屏加载从秒级降到毫秒级，这种差异是实实在在能感受到的。', en: 'Moving a site from traditional hosting to the edge brings one immediate benefit: speed. Static assets are cached at nodes closest to users, cutting first-paint from seconds to milliseconds — a difference you can actually feel.' },
+        'blog.p2.b2': { zh: 'Astro 的静态输出和 ESA 的部署模型天然契合。构建阶段生成纯静态文件，部署阶段只需要告诉平台资源目录在哪，剩下的交给边缘网络。', en: 'Astro’s static output fits ESA’s deployment model naturally. The build produces pure static files, and deployment only needs to point the platform at the asset directory — the edge network handles the rest.' },
+        'blog.p2.b3': { zh: '迁移过程中也踩了不少坑，比如静态产物目录的配置、缓存刷新、以及深色模式的首屏闪烁。这里把完整的实践和心得记录下来，供有类似需求的同学参考。', en: 'The migration was not without its pitfalls — configuring the asset directory, cache purging, and the dark-mode first-paint flash. Here is the full practice and what I learned, in case it helps anyone with a similar move.' },
+        'blog.p3.b1': { zh: '做小工具的起点，往往是自己遇到的一件麻烦事。搜索要开好几个网站、拼图要装软件、壁纸样机要手动套模板——这些重复的小需求，累积起来就是浪费掉的时间。', en: 'Small tools usually start from a personal annoyance. Searching across several sites, installing software just to stitch images, manually applying wallpaper mockup templates — these small repetitive needs add up to wasted time.' },
+        'blog.p3.b2': { zh: '我的原则是：能用浏览器解决的，就不装软件；能在本地处理的，就不上传服务器。这样做出来的工具轻巧、私密，打开网页就能用。', en: 'My rule is simple: if the browser can do it, don’t install software; if it can be processed locally, don’t upload it. Tools built this way stay light, private, and work the moment you open the page.' },
+        'blog.p3.b3': { zh: '这篇盘点了我做过的几个小工具——多元搜索、多元拼图、壁纸生成器、刀模图生成器等等，聊聊它们各自解决了什么问题，以及在取舍上我做对了什么、做错了什么。', en: 'This post walks through a few tools I built — DySearch, DyPuzzle, the wallpaper generator, the die-line generator, and others — what problem each solves, and what I got right or wrong along the way.' },
+        'blog.p4.b1': { zh: '黑白灰是最安全的配色，但用不好会显得寡淡。我的做法是让中性色占绝大多数面积，只留很小一部分给主题色，作为视觉的落点。', en: 'Black, white and gray are the safest palette, but used poorly they feel flat. My approach is to let neutral tones dominate and reserve a tiny portion for an accent color as the visual anchor.' },
+        'blog.p4.b2': { zh: '主题色出现的时机很关键：它应该标记最重要的操作、当前的状态，或者最想让用户看到的内容。一旦到处都是强调色，强调就失去了意义。', en: 'When the accent color appears matters: it should mark the primary action, the current state, or the content you most want seen. Once accent color is everywhere, emphasis loses its meaning.' },
+        'blog.p4.b3': { zh: '配色没有绝对的对错，关键在于克制和一致。这篇文章记录了我在几个项目里对配色的取舍，以及那些反复调整后才定下来的细节。', en: 'There is no absolute right or wrong in color — restraint and consistency matter more. This post records the color decisions I made across a few projects and the details that only settled after repeated tweaking.' },
+        'blog.p5.b1': { zh: '在 Windows 上关闭「显示动画」后，网页里的 CSS 动画和 Web Animations API 往往也会停下来。这是因为系统和浏览器都把「减少动态效果」当成了应当遵守的偏好。', en: 'Once “Show animations” is turned off on Windows, CSS animations and the Web Animations API in web pages often stop too — both the OS and the browser treat reduced motion as a preference to honor.' },
+        'blog.p5.b2': { zh: '对绝大多数用户来说，尊重这个设置是正确的；但在某些场景下，动画本身就是内容的一部分，比如数据可视化或品牌动效。这时候就需要绕过它。', en: 'For most users, respecting this setting is the right thing. But in some cases the animation is the content itself — think data visualization or brand motion — and that is when you need to bypass it.' },
+        'blog.p5.b3': { zh: '这篇笔记记录了一次具体的排查：从 matchMedia 判断、到 requestAnimationFrame 停止、再到用 Web Animations API 重新实现并验证的完整过程。', en: 'This note documents a concrete debugging session: from the matchMedia check, to the stopped requestAnimationFrame, to reimplementing with the Web Animations API and verifying the result.' },
+        'blog.p6.b1': { zh: '把图片压缩、格式转换、拼图这些操作放在浏览器里完成，意味着用户的数据不必离开设备。这不只是速度问题，更是隐私问题。', en: 'Doing image compression, format conversion, and collage in the browser means user data never leaves the device. This is not just a matter of speed — it is a matter of privacy.' },
+        'blog.p6.b2': { zh: '现代浏览器已经有足够强的计算能力，配合 Web Worker 和 Canvas，很多过去必须依赖服务器的操作，现在都能在本地流畅完成。', en: 'Modern browsers are powerful enough that, with Web Workers and Canvas, many operations that once required a server can now run smoothly locally.' },
+        'blog.p6.b3': { zh: '少一次上传，就少一次等待、少一份风险。这是我在做工具时越来越倾向「本地优先」的原因，也是这篇文章想传达的核心观点。', en: 'One less upload means one less wait and one less risk. That is why I increasingly favor a local-first approach when building tools, and the core idea I want to share here.' },
         'copyright': { zh: '© 版权所有 2026 | 由 DYQN 构建', en: '© Copyright 2026 | Built with DYQN' },
       };
 
