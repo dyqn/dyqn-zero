@@ -61,7 +61,7 @@ img {
 /* Dark theme (toggled by the header button) */
 [data-theme='dark'] {
   --bg: #101114;
-  --bg-card: #18191d;
+  --bg-card: #191c1f;
   --bg-muted: #232429;
   --ink: #f2f2f3;
   --ink-soft: #a4a5aa;

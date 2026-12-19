@@ -87,11 +87,11 @@
   gl.uniform1f(uDitherMode, 2.0);
   gl.uniform1f(uExposure, 1.1);
   gl.uniform1f(uJellify, 1.0);
-  gl.uniform1f(uLoop, 8.0); // bounded circular time -> smooth rolling
+  gl.uniform1f(uLoop, 0.0); // linear time -> continuous one-way flow (no back-and-forth)
   gl.uniform1f(uSaturation, 1.0);
   gl.uniform1f(uScale, 0.42);
   gl.uniform1f(uSeed, 648.0);
-  gl.uniform1f(uSpeed, 0.8); // tuned: visible flow without whole-block drift
+  gl.uniform1f(uSpeed, 0.2); // tuned: visible flow without whole-block drift
   gl.uniform1f(uTurbAmp, 0.6);
   gl.uniform1f(uTurbFreq, 0.1);
   gl.uniform1i(uTurbIter, 7);
@@ -107,7 +107,8 @@
     }
   }
 
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 忽略系统「减少动态效果」偏好（Windows 关闭动效会让流动背景变静态），始终播放
+  const reduce = false;
   const start = performance.now();
   function frame(now) {
     resize();
