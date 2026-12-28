@@ -322,6 +322,7 @@ const logoColumns = [logos.slice(0, 5), logos.slice(5, 10), logos.slice(10)];
   }
   .logo-item {
     flex: 0 0 52px;
+    min-height: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -472,26 +473,48 @@ const logoColumns = [logos.slice(0, 5), logos.slice(5, 10), logos.slice(10)];
       group.className = 'logo-group';
       columns[index].forEach((item) => group.appendChild(item.cloneNode(true)));
       track.replaceChildren(group, group.cloneNode(true));
-
-      // 按列高换算时长，三列保持接近的线速度，避免图标少的短列看起来几乎不动
-      const groupHeight = group.getBoundingClientRect().height || 300;
-      const speed = 26 + Math.random() * 5; // 26–31 px/s
-      const duration = (groupHeight / speed) * 1000;
-      const delay = -Math.random() * duration;
-      track.animate(
-        [
-          { transform: 'translateY(0)' },
-          { transform: 'translateY(-50%)' },
-        ],
-        {
-          duration,
-          delay,
-          iterations: Infinity,
-          easing: 'linear',
-        }
-      );
     });
 
-    wall.style.opacity = '1';
+    const animations: Animation[] = [];
+    let measuredHeights: number[] = [];
+
+    const startAnimations = () => {
+      const progresses = animations.map((a) => a.effect?.getComputedTiming().progress);
+      animations.forEach((a) => a.cancel());
+      animations.length = 0;
+      measuredHeights = tracks.map((track, index) => {
+        // 按列高换算时长，三列保持接近的线速度，避免图标少的短列看起来几乎不动
+        const group = track.querySelector('.logo-group');
+        const groupHeight = group ? group.getBoundingClientRect().height : 0;
+        const speed = 26 + Math.random() * 5; // 26–31 px/s
+        const duration = ((groupHeight || 300) / speed) * 1000;
+        const progress = progresses[index];
+        const delay = -(typeof progress === 'number' ? progress : Math.random()) * duration;
+        animations.push(
+          track.animate(
+            [
+              { transform: 'translateY(0)' },
+              { transform: 'translateY(-50%)' },
+            ],
+            { duration, delay, iterations: Infinity, easing: 'linear' }
+          )
+        );
+        return groupHeight;
+      });
+      wall.style.opacity = '1';
+    };
+
+    startAnimations();
+
+    // 图片加载或视口变化可能改变列高，高度变化时按实际高度重新校准速度并保持当前位置
+    const recalibrate = () => {
+      const changed = tracks.some((track, index) => {
+        const group = track.querySelector('.logo-group');
+        return group && Math.abs(group.getBoundingClientRect().height - measuredHeights[index]) > 1;
+      });
+      if (changed) startAnimations();
+    };
+    window.addEventListener('load', recalibrate);
+    window.addEventListener('resize', recalibrate);
   }
 </script>
