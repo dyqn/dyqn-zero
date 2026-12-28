@@ -266,7 +266,7 @@ const logoColumns = [logos.slice(0, 5), logos.slice(5, 10), logos.slice(10)];
     flex-direction: row;
     align-items: stretch;
     gap: 14px;
-    padding: 18px;
+    padding: 22px;
   }
   .work-copy {
     display: flex;
@@ -287,7 +287,7 @@ const logoColumns = [logos.slice(0, 5), logos.slice(5, 10), logos.slice(10)];
   .work-thumb {
     flex: 1;
     min-width: 0;
-    margin-block: -18px;
+    margin-block: -22px;
     border-radius: 0;
     overflow: hidden;
   }
@@ -473,7 +473,10 @@ const logoColumns = [logos.slice(0, 5), logos.slice(5, 10), logos.slice(10)];
       columns[index].forEach((item) => group.appendChild(item.cloneNode(true)));
       track.replaceChildren(group, group.cloneNode(true));
 
-      const duration = 11000 + Math.random() * 5000;
+      // 按列高换算时长，三列保持接近的线速度，避免图标少的短列看起来几乎不动
+      const groupHeight = group.getBoundingClientRect().height || 300;
+      const speed = 26 + Math.random() * 5; // 26–31 px/s
+      const duration = (groupHeight / speed) * 1000;
       const delay = -Math.random() * duration;
       track.animate(
         [
