@@ -27,6 +27,7 @@ const projects = [
   {
     num: '03',
     logo: '/logos/wallpaper.svg',
+    logoRounded: true,
     title: '壁纸生成器',
     titleI18n: 'work.p3.title',
     tagI18n: 'work.p3.tag',
@@ -80,17 +81,6 @@ const projects = [
     href: 'https://flags.dyqn.com',
   },
   {
-    num: '08',
-    logo: '/logos/tools.svg',
-    title: '多元工具箱',
-    titleI18n: 'work.p8.title',
-    tagI18n: 'work.p8.tag',
-    tag: '效率工具',
-    descI18n: 'work.p8.desc',
-    desc: '集合文本、图片、数据、媒体等在线工具的浏览器工具箱，本地处理，即开即用。',
-    href: 'https://tools.dyqn.com',
-  },
-  {
     num: '09',
     logo: '/logos/hot.svg',
     title: '今日热榜',
@@ -113,6 +103,57 @@ const projects = [
     href: 'https://music.dyqn.com',
   },
 ];
+
+const openSourceProjects = [
+  {
+    num: '08',
+    logo: '/logos/tools.svg',
+    title: '多元工具箱',
+    titleI18n: 'work.p8.title',
+    tagI18n: 'work.p8.tag',
+    tag: '效率工具',
+    descI18n: 'work.p8.desc',
+    desc: '集合文本、图片、数据、媒体等在线工具的浏览器工具箱，本地处理，即开即用。',
+    href: 'https://tools.dyqn.com',
+  },
+  {
+    num: '11',
+    logo: '/logos/zoo.svg',
+    title: '多元动物园',
+    titleI18n: 'work.p11.title',
+    descI18n: 'work.p11.desc',
+    desc: '认识小动物，轻松学双语',
+    href: 'https://zoo.dyqn.com',
+  },
+  {
+    num: '12',
+    logo: '/logos/icons.svg',
+    title: '多元图标',
+    titleI18n: 'work.p12.title',
+    descI18n: 'work.p12.desc',
+    desc: '丰富好用的矢量图标合集',
+    href: 'https://icons.dyqn.com',
+  },
+  {
+    num: '13',
+    logo: '/logos/stickman.svg',
+    title: '火柴人网站',
+    titleI18n: 'work.p13.title',
+    descI18n: 'work.p13.desc',
+    desc: '火柴人风格的创意作品集',
+    href: 'https://two.dyqn.com',
+  },
+  {
+    num: '14',
+    logo: '/logos/ringroad.svg',
+    logoSize: 'lg',
+    title: '环岛公路',
+    titleI18n: 'work.p14.title',
+    descI18n: 'work.p14.desc',
+    desc: '环岛公路主题的创意作品集',
+    href: 'https://one.dyqn.com',
+  },
+];
 ---
 
 <Base page="project">
@@ -120,10 +161,21 @@ const projects = [
     <a class="back-home" href="/" data-i18n="back.home">← 返回首页</a>
     <section class="works">
       <div class="project-list">
-        {projects.map((p) => (
+        {[...projects, null, ...openSourceProjects].map((p) => p === null ? (
+          <article class="project oss">
+            <div class="project-info">
+              <img class="project-logo invert-dark" src="/logos/github.svg" alt="" aria-hidden="true" />
+              <div class="project-copy">
+                <h2 data-i18n="work.oss.title">开源项目</h2>
+                <p class="project-desc" data-i18n="work.oss.desc">一些开源项目</p>
+              </div>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+          </article>
+        ) : (
           <a class="project" href={p.href} {...(p.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
             <div class="project-info">
-              <img class="project-logo" src={p.logo} alt="" aria-hidden="true" />
+              {p.logo && <img class:list={['project-logo', p.logoSize === 'lg' && 'project-logo-lg', p.logoRounded && 'project-logo-rounded', p.invertDark && 'invert-dark']} src={p.logo} alt="" aria-hidden="true" />}
               <div class="project-copy">
                 <h2 data-i18n={p.titleI18n}>{p.title}</h2>
                 <p class="project-desc" data-i18n={p.descI18n}>{p.desc}</p>
@@ -149,7 +201,7 @@ const projects = [
     font-size: 12px;
     line-height: 1;
     color: var(--ink-soft);
-    background: #fff;
+    background: var(--bg-card);
     border: 0;
     border-radius: 999px;
     height: 38px;
@@ -175,8 +227,12 @@ const projects = [
     transition: box-shadow 0.22s ease;
   }
   .project:hover { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06); }
+  .project.oss { grid-column: 1 / -1; }
+  [data-theme="dark"] .project-logo.invert-dark { filter: invert(1); }
   .project-info { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 28px; flex: 1; }
   .project-logo { width: 44px; height: 44px; }
+  .project-logo-lg { width: 50px; height: 50px; }
+  .project-logo-rounded { border-radius: 10px; }
   .project-copy { margin-top: auto; }
   .project-copy h2 { font-size: 22px; font-weight: 500; letter-spacing: -0.025em; margin: 0 0 10px; }
   .project-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.5; min-height: 3em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }

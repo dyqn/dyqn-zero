@@ -231,6 +231,15 @@ const menuLinks = [
     transform: translateY(-1px);
   }
 
+  :global([data-theme='dark']) .nav__cta {
+    background: rgba(42, 43, 48, 0.86);
+    color: #f2f2f3;
+  }
+
+  :global([data-theme='dark']) .nav__cta:hover {
+    background: #32343a;
+  }
+
   /* Liquid-glass dropdown panel */
   .nav__panel {
     position: absolute;

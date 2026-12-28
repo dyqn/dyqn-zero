@@ -131,4 +131,8 @@ export const projectLinks = [
   { name: '多元工具箱', url: 'https://tools.dyqn.com' },
   { name: '今日热榜', url: 'https://hot.dyqn.com' },
   { name: '多元音乐', url: 'https://music.dyqn.com' },
+  { name: '多元动物园', url: 'https://zoo.dyqn.com' },
+  { name: '多元图标', url: 'https://icons.dyqn.com' },
+  { name: '火柴人网站', url: 'https://two.dyqn.com' },
+  { name: '环岛公路', url: 'https://one.dyqn.com' },
 ] as const;
