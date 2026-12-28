@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 const logos = [
   { src: '/logos/search.svg', name: 'DySearch' },
   { src: '/logos/editor.svg', name: 'WeMark' },
-  { src: '/logos/wallpaper.svg', name: 'Wallpaper Generator' },
+  { src: '/logos/wallpaper.svg', name: 'Wallpaper Generator', rounded: true },
   { src: '/logos/puzzle.svg', name: 'DyPuzzle' },
   { src: '/logos/pixlite.svg', name: 'Pixlite' },
   { src: '/logos/dieline.svg', name: 'Dieline Generator' },
@@ -12,9 +12,13 @@ const logos = [
   { src: '/logos/tools.svg', name: 'DyTools' },
   { src: '/logos/hot.svg', name: 'DyHot' },
   { src: '/logos/music.svg', name: 'DyMusic' },
+  { src: '/logos/zoo.svg', name: 'DyZoo' },
+  { src: '/logos/icons.svg', name: 'DyIcons' },
+  { src: '/logos/stickman.svg', name: 'Stickman Website' },
+  { src: '/logos/ringroad.svg', name: 'Ring Road' },
 ];
 
-const logoColumns = [logos.slice(0, 4), logos.slice(4, 7), logos.slice(7)];
+const logoColumns = [logos.slice(0, 5), logos.slice(5, 10), logos.slice(10)];
 ---
 
 <Base page="home">
@@ -79,7 +83,7 @@ const logoColumns = [logos.slice(0, 4), logos.slice(4, 7), logos.slice(7)];
                     <div class="logo-group">
                       {column.map((logo) => (
                         <span class="logo-item">
-                          <img src={logo.src} alt="" loading="lazy" />
+                          <img class:list={[logo.rounded && 'logo-rounded']} src={logo.src} alt="" loading="lazy" />
                         </span>
                       ))}
                     </div>
@@ -301,6 +305,8 @@ const logoColumns = [logos.slice(0, 4), logos.slice(4, 7), logos.slice(7)];
     overflow: hidden;
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
     mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+    opacity: 0;
+    transition: opacity 0.25s ease;
   }
   .logo-column { min-width: 0; height: 100%; overflow: hidden; }
   .logo-track {
@@ -326,6 +332,7 @@ const logoColumns = [logos.slice(0, 4), logos.slice(4, 7), logos.slice(7)];
     height: 100%;
     object-fit: contain;
   }
+  .logo-item img.logo-rounded { border-radius: 14px; }
 
   /* small cards row 3 */
   .contact { grid-column: 1; grid-row: 3; }
@@ -440,28 +447,48 @@ const logoColumns = [logos.slice(0, 4), logos.slice(4, 7), logos.slice(7)];
 </style>
 
 <script>
-  // 用 Web Animations API 直接驱动 Logo 墙滚动，绕过系统的“减少动态效果”设置。
-  // CSS animation 会受 prefers-reduced-motion 影响，Windows 关闭动效后会被浏览器禁用；
-  // WAAPI 不读取该媒体查询，因此始终播放。
-  const tracks = document.querySelectorAll<HTMLElement>('.logo-track');
-  const timings = [
-    { duration: 12000, delay: 0 },
-    { duration: 14000, delay: -4000 },
-    { duration: 13000, delay: -8000 },
-  ];
-  tracks.forEach((track, index) => {
-    const t = timings[index] ?? timings[0];
-    track.animate(
-      [
-        { transform: 'translateY(0)' },
-        { transform: 'translateY(-50%)' },
-      ],
-      {
-        duration: t.duration,
-        delay: t.delay,
-        iterations: Infinity,
-        easing: 'linear',
-      }
-    );
-  });
+  // 每次加载随机打乱 Logo 顺序、分配列、起始位置与滚动速度，避免固定规律。
+  // 用 Web Animations API 驱动滚动，绕过系统的“减少动态效果”设置。
+  const wall = document.querySelector<HTMLElement>('.logo-wall');
+  const tracks = Array.from(document.querySelectorAll<HTMLElement>('.logo-track'));
+
+  if (wall && tracks.length) {
+    const items = tracks.flatMap((track) => {
+      const group = track.querySelector('.logo-group');
+      return group ? Array.from(group.querySelectorAll<HTMLElement>('.logo-item')) : [];
+    });
+
+    // Fisher-Yates 洗牌
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+
+    const columns: HTMLElement[][] = Array.from({ length: tracks.length }, () => []);
+    items.forEach((item, index) => columns[index % tracks.length].push(item));
+
+    tracks.forEach((track, index) => {
+      const group = document.createElement('div');
+      group.className = 'logo-group';
+      columns[index].forEach((item) => group.appendChild(item.cloneNode(true)));
+      track.replaceChildren(group, group.cloneNode(true));
+
+      const duration = 11000 + Math.random() * 5000;
+      const delay = -Math.random() * duration;
+      track.animate(
+        [
+          { transform: 'translateY(0)' },
+          { transform: 'translateY(-50%)' },
+        ],
+        {
+          duration,
+          delay,
+          iterations: Infinity,
+          easing: 'linear',
+        }
+      );
+    });
+
+    wall.style.opacity = '1';
+  }
 </script>
