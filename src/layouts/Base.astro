@@ -63,7 +63,7 @@ const jsonLd = {
         caption: site.ogImage.alt.zh,
       },
       breadcrumb: { '@id': `${canonical}#breadcrumb` },
-      ...(page === 'project'
+      ...(page === 'project' && !seo
         ? {
             mainEntity: {
               '@type': 'ItemList',
@@ -201,6 +201,13 @@ const jsonLd = {
         'nav.theme': { zh: '切换主题', en: 'Toggle theme' },
         'nav.cta': { zh: '浏览项目', en: 'Browse Projects' },
         'back.home': { zh: '← 返回首页', en: '← Back to Home' },
+        'project.back': { zh: '← 返回项目', en: '← Back to Projects' },
+        'project.visit': { zh: '访问网站', en: 'Visit Website' },
+        'project.free': { zh: '免费', en: 'Free' },
+        'project.prev': { zh: '← 上一个项目', en: '← Previous Project' },
+        'project.next': { zh: '下一个项目 →', en: 'Next Project →' },
+        'project.group.featured': { zh: '精选项目', en: 'Selected Projects' },
+        'project.group.oss': { zh: '开源项目', en: 'Open Source' },
         'nav.switch': { zh: '切换到英文', en: '切换到中文' },
         'hero.name': { zh: '多元青年', en: '多元青年' },
         'hero.role': { zh: '产品设计师/视觉设计师', en: 'Product / Visual Designer' },

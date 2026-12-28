@@ -19,6 +19,132 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dyqn.com/project/" />
   </url>
   <url>
+    <loc>https://dyqn.com/project/dysearch/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dyqn.com/project/dysearch/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyqn.com/project/dysearch/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dyqn.com/project/dysearch/" />
+  </url>
+  <url>
+    <loc>https://dyqn.com/project/wemark/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dyqn.com/project/wemark/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyqn.com/project/wemark/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dyqn.com/project/wemark/" />
+  </url>
+  <url>
+    <loc>https://dyqn.com/project/wallpaper-generator/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dyqn.com/project/wallpaper-generator/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyqn.com/project/wallpaper-generator/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dyqn.com/project/wallpaper-generator/" />
+  </url>
+  <url>
+    <loc>https://dyqn.com/project/dypuzzle/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dyqn.com/project/dypuzzle/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyqn.com/project/dypuzzle/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dyqn.com/project/dypuzzle/" />
+  </url>
+  <url>
+    <loc>https://dyqn.com/project/dieline-generator/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dyqn.com/project/dieline-generator/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyqn.com/project/dieline-generator/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dyqn.com/project/dieline-generator/" />
+  </url>
+  <url>
+    <loc>https://dyqn.com/project/pixlite/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dyqn.com/project/pixlite/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyqn.com/project/pixlite/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dyqn.com/project/pixlite/" />
+  </url>
+  <url>
+    <loc>https://dyqn.com/project/world-flag-archive/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dyqn.com/project/world-flag-archive/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyqn.com/project/world-flag-archive/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dyqn.com/project/world-flag-archive/" />
+  </url>
+  <url>
+    <loc>https://dyqn.com/project/dyhot/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dyqn.com/project/dyhot/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyqn.com/project/dyhot/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dyqn.com/project/dyhot/" />
+  </url>
+  <url>
+    <loc>https://dyqn.com/project/dymusic/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dyqn.com/project/dymusic/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyqn.com/project/dymusic/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dyqn.com/project/dymusic/" />
+  </url>
+  <url>
+    <loc>https://dyqn.com/project/dytools/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dyqn.com/project/dytools/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyqn.com/project/dytools/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dyqn.com/project/dytools/" />
+  </url>
+  <url>
+    <loc>https://dyqn.com/project/dyzoo/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dyqn.com/project/dyzoo/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyqn.com/project/dyzoo/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dyqn.com/project/dyzoo/" />
+  </url>
+  <url>
+    <loc>https://dyqn.com/project/dyicons/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dyqn.com/project/dyicons/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyqn.com/project/dyicons/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dyqn.com/project/dyicons/" />
+  </url>
+  <url>
+    <loc>https://dyqn.com/project/stickman-website/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dyqn.com/project/stickman-website/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyqn.com/project/stickman-website/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dyqn.com/project/stickman-website/" />
+  </url>
+  <url>
+    <loc>https://dyqn.com/project/ring-road/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dyqn.com/project/ring-road/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyqn.com/project/ring-road/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dyqn.com/project/ring-road/" />
+  </url>
+  <url>
     <loc>https://dyqn.com/blog/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
