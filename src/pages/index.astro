@@ -322,6 +322,7 @@ const logoColumns = [logos.slice(0, 5), logos.slice(5, 10), logos.slice(10)];
   }
   .logo-item {
     flex: 0 0 52px;
+    height: 52px;
     min-height: 0;
     display: flex;
     align-items: center;
@@ -329,8 +330,8 @@ const logoColumns = [logos.slice(0, 5), logos.slice(5, 10), logos.slice(10)];
     padding: 9px;
   }
   .logo-item img {
-    width: 100%;
-    height: 100%;
+    width: 34px;
+    height: 34px;
     object-fit: contain;
   }
   .logo-item img.logo-rounded { border-radius: 14px; }
@@ -442,54 +443,41 @@ const logoColumns = [logos.slice(0, 5), logos.slice(5, 10), logos.slice(10)];
     .hero-title { max-width: 96%; }
     .work { order: -1; min-height: 420px; gap: 46px; }
     .work-thumb { height: 300px; }
-    .logo-item { flex: 0 0 78px; min-height: 0; padding: 4px; }
+    .logo-item { flex: 0 0 78px; height: 78px; min-height: 0; padding: 4px; }
     .logo-item img { width: 70px; height: 70px; }
   }
 </style>
 
 <script>
   // 每次加载随机打乱 Logo 顺序、分配列、起始位置与滚动速度，避免固定规律。
+  // 等资源加载完成、布局稳定后再一次性重排并淡入，避免刷新瞬间 Logo 跳位。
   // 用 Web Animations API 驱动滚动，绕过系统的“减少动态效果”设置。
   const wall = document.querySelector<HTMLElement>('.logo-wall');
   const tracks = Array.from(document.querySelectorAll<HTMLElement>('.logo-track'));
 
   if (wall && tracks.length) {
-    const items = tracks.flatMap((track) => {
-      const group = track.querySelector('.logo-group');
-      return group ? Array.from(group.querySelectorAll<HTMLElement>('.logo-item')) : [];
-    });
-
-    // Fisher-Yates 洗牌
-    for (let i = items.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [items[i], items[j]] = [items[j], items[i]];
-    }
-
-    const columns: HTMLElement[][] = Array.from({ length: tracks.length }, () => []);
-    items.forEach((item, index) => columns[index % tracks.length].push(item));
-
-    tracks.forEach((track, index) => {
-      const group = document.createElement('div');
-      group.className = 'logo-group';
-      columns[index].forEach((item) => group.appendChild(item.cloneNode(true)));
-      track.replaceChildren(group, group.cloneNode(true));
-    });
-
     const animations: Animation[] = [];
     let measuredHeights: number[] = [];
+    let ready = false;
 
-    const startAnimations = () => {
-      const progresses = animations.map((a) => a.effect?.getComputedTiming().progress);
+    const startAnimations = (preserveOffset: boolean) => {
+      const offsets = animations.map((a, index) => {
+        const progress = a.effect?.getComputedTiming().progress;
+        return typeof progress === 'number' ? progress * (measuredHeights[index] || 300) : null;
+      });
       animations.forEach((a) => a.cancel());
       animations.length = 0;
+
       measuredHeights = tracks.map((track, index) => {
         // 按列高换算时长，三列保持接近的线速度，避免图标少的短列看起来几乎不动
         const group = track.querySelector('.logo-group');
         const groupHeight = group ? group.getBoundingClientRect().height : 0;
+        const height = groupHeight || 300;
         const speed = 26 + Math.random() * 5; // 26–31 px/s
-        const duration = ((groupHeight || 300) / speed) * 1000;
-        const progress = progresses[index];
-        const delay = -(typeof progress === 'number' ? progress : Math.random()) * duration;
+        const duration = (height / speed) * 1000;
+        const offset = preserveOffset ? offsets[index] : null;
+        const progress = offset !== null ? Math.min(offset / height, 0.999) : Math.random();
+        const delay = -progress * duration;
         animations.push(
           track.animate(
             [
@@ -501,20 +489,53 @@ const logoColumns = [logos.slice(0, 5), logos.slice(5, 10), logos.slice(10)];
         );
         return groupHeight;
       });
+    };
+
+    const init = () => {
+      if (ready) return;
+      ready = true;
+
+      const items = tracks.flatMap((track) => {
+        const group = track.querySelector('.logo-group');
+        return group ? Array.from(group.querySelectorAll<HTMLElement>('.logo-item')) : [];
+      });
+
+      // Fisher-Yates 洗牌
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+
+      const columns: HTMLElement[][] = Array.from({ length: tracks.length }, () => []);
+      items.forEach((item, index) => columns[index % tracks.length].push(item));
+
+      tracks.forEach((track, index) => {
+        const group = document.createElement('div');
+        group.className = 'logo-group';
+        columns[index].forEach((item) => group.appendChild(item.cloneNode(true)));
+        track.replaceChildren(group, group.cloneNode(true));
+      });
+
+      startAnimations(false);
       wall.style.opacity = '1';
     };
 
-    startAnimations();
+    // 页面 load（或超时兜底）后布局已稳定，再初始化并显示 Logo 墙
+    if (document.readyState === 'complete') {
+      init();
+    } else {
+      window.addEventListener('load', init, { once: true });
+      window.setTimeout(init, 800);
+    }
 
-    // 图片加载或视口变化可能改变列高，高度变化时按实际高度重新校准速度并保持当前位置
-    const recalibrate = () => {
+    // 视口变化导致列高变化时，按当前像素位置校准速度与位置，避免跳变
+    window.addEventListener('resize', () => {
+      if (!ready) return;
       const changed = tracks.some((track, index) => {
         const group = track.querySelector('.logo-group');
         return group && Math.abs(group.getBoundingClientRect().height - measuredHeights[index]) > 1;
       });
-      if (changed) startAnimations();
-    };
-    window.addEventListener('load', recalibrate);
-    window.addEventListener('resize', recalibrate);
+      if (changed) startAnimations(true);
+    });
   }
 </script>
