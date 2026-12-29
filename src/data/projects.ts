@@ -236,6 +236,35 @@ export const projects: Project[] = [
     href: 'https://one.dyqn.com',
     group: 'oss',
   },
+  {
+    slug: 'github-favorites',
+    num: '15',
+    logo: '/logos/github-favorites.svg',
+    title: { zh: 'GitHub收藏夹', en: 'GitHub Favorites' },
+    titleI18n: 'work.p15.title',
+    desc: {
+      zh: '收藏有趣的开源项目',
+      en: 'Bookmark interesting open-source projects.',
+    },
+    descI18n: 'work.p15.desc',
+    href: 'https://github.dyqn.com',
+    group: 'oss',
+  },
+  {
+    slug: 'coverview',
+    num: '16',
+    logo: '/logos/coverview.svg',
+    logoSize: 'lg',
+    title: { zh: '封面图生成', en: 'CoverView' },
+    titleI18n: 'work.p16.title',
+    desc: {
+      zh: '快速生成项目封面图',
+      en: 'Generate project cover images in seconds.',
+    },
+    descI18n: 'work.p16.desc',
+    href: 'https://cover.dyqn.com',
+    group: 'oss',
+  },
 ];
 
 export const featuredProjects = projects.filter((p) => p.group === 'featured');

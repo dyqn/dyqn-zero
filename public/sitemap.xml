@@ -145,6 +145,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dyqn.com/project/ring-road/" />
   </url>
   <url>
+    <loc>https://dyqn.com/project/github-favorites/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dyqn.com/project/github-favorites/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyqn.com/project/github-favorites/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dyqn.com/project/github-favorites/" />
+  </url>
+  <url>
+    <loc>https://dyqn.com/project/coverview/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dyqn.com/project/coverview/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyqn.com/project/coverview/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dyqn.com/project/coverview/" />
+  </url>
+  <url>
     <loc>https://dyqn.com/blog/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>

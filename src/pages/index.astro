@@ -16,6 +16,8 @@ const logos = [
   { src: '/logos/icons.svg', name: 'DyIcons' },
   { src: '/logos/stickman.svg', name: 'Stickman Website' },
   { src: '/logos/ringroad.svg', name: 'Ring Road' },
+  { src: '/logos/github-favorites.svg', name: 'GitHub Favorites' },
+  { src: '/logos/coverview.svg', name: 'CoverView', large: true },
 ];
 
 const logoColumns = [logos.slice(0, 5), logos.slice(5, 10), logos.slice(10)];
@@ -83,7 +85,7 @@ const logoColumns = [logos.slice(0, 5), logos.slice(5, 10), logos.slice(10)];
                     <div class="logo-group">
                       {column.map((logo) => (
                         <span class="logo-item">
-                          <img class:list={[logo.rounded && 'logo-rounded']} src={logo.src} alt="" loading="lazy" />
+                          <img class:list={[logo.rounded && 'logo-rounded', logo.large && 'logo-lg']} src={logo.src} alt="" loading="lazy" />
                         </span>
                       ))}
                     </div>
@@ -335,6 +337,7 @@ const logoColumns = [logos.slice(0, 5), logos.slice(5, 10), logos.slice(10)];
     object-fit: contain;
   }
   .logo-item img.logo-rounded { border-radius: 14px; }
+  .logo-item img.logo-lg { width: 76px; height: 76px; }
 
   /* small cards row 3 */
   .contact { grid-column: 1; grid-row: 3; }

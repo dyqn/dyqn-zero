@@ -135,4 +135,6 @@ export const projectLinks = [
   { name: '多元图标', url: 'https://icons.dyqn.com' },
   { name: '火柴人网站', url: 'https://two.dyqn.com' },
   { name: '环岛公路', url: 'https://one.dyqn.com' },
+  { name: 'GitHub收藏夹', url: 'https://github.dyqn.com' },
+  { name: '封面图生成', url: 'https://cover.dyqn.com' },
 ] as const;

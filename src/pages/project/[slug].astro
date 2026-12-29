@@ -37,12 +37,14 @@ const siteLabel = project.href.replace(/^https?:\/\//, '');
           <span class="tag" data-i18n={tagKey}>{tagLabel}</span>
           <span class="free" data-i18n="project.free">免费</span>
         </div>
-        <img
-          class:list={['detail-logo', project.logoRounded && 'rounded', project.invertDark && 'invert-dark']}
-          src={project.logo}
-          alt=""
-          aria-hidden="true"
-        />
+        {project.logo && (
+          <img
+            class:list={['detail-logo', project.logoRounded && 'rounded', project.invertDark && 'invert-dark']}
+            src={project.logo}
+            alt=""
+            aria-hidden="true"
+          />
+        )}
         <h1 data-i18n={project.titleI18n}>{project.title.zh}</h1>
         <p class="lede" data-i18n={project.descI18n}>{project.desc.zh}</p>
         <div class="detail-actions">
